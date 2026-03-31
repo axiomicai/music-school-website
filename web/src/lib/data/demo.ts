@@ -33,8 +33,8 @@ export const TEACHER = {
   ],
   lineage: [
     "Ustad Allauddin Khan",
-    "Pt. Ravi Shankar / Ustad Ali Akbar Khan",
-    "Guruji's Guru",
+    "Pandit Nikhil Banerjee",
+    "Pandit Partho Chatterjee",
     "Guruji (Kalpanik)",
   ],
 };
