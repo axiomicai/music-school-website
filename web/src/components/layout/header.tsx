@@ -34,12 +34,12 @@ export function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium text-maroon-dark hover:text-saffron transition-colors rounded-md hover:bg-saffron/5"
+                className="px-2.5 py-2 text-[13px] font-medium text-maroon-dark hover:text-saffron transition-colors rounded-md hover:bg-saffron/5 whitespace-nowrap"
               >
                 {link.label}
               </Link>
