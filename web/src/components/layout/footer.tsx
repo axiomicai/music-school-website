@@ -17,6 +17,7 @@ const FOOTER_LINKS = {
     { href: "/videos", label: "Video Gallery" },
   ],
   connect: [
+    { href: "/concerts", label: "Concerts" },
     { href: "/contact", label: "Contact Us" },
     { href: "/gallery", label: "Photo Gallery" },
   ],

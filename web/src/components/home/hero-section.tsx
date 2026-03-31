@@ -83,6 +83,13 @@ export function HeroSection() {
           >
             Watch &amp; Listen
           </Link>
+          <Link
+            href="/concerts"
+            className="inline-flex items-center justify-center rounded-md border-2 border-ivory/30 px-8 py-3 text-base font-semibold text-ivory/90 transition-colors hover:bg-ivory/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+            aria-label="View upcoming concerts"
+          >
+            Upcoming Concerts
+          </Link>
         </motion.div>
       </div>
     </section>
