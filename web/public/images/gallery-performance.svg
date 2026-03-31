@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <!-- Dark venue background -->
+    <linearGradient id="venueBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A0A0A"/>
+      <stop offset="40%" stop-color="#2A1515"/>
+      <stop offset="100%" stop-color="#1A0808"/>
+    </linearGradient>
+    <!-- Stage floor -->
+    <linearGradient id="stageFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C1A1A" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#3D1111" stop-opacity="0.6"/>
+    </linearGradient>
+    <!-- Spotlight 1 - saffron -->
+    <radialGradient id="spotlight1" cx="0.4" cy="0" r="0.6">
+      <stop offset="0%" stop-color="#D4600A" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#D4600A" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#C9A84C" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Spotlight 2 - gold -->
+    <radialGradient id="spotlight2" cx="0.6" cy="0" r="0.5">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.45"/>
+      <stop offset="30%" stop-color="#C9A84C" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#D4600A" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Stage edge glow -->
+    <linearGradient id="stageEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Haze/atmosphere filter -->
+    <filter id="haze">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="audienceBlur">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <!-- Curtain gradient -->
+    <linearGradient id="curtainL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3D1111" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#3D1111" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curtainR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3D1111" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#3D1111" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark venue background -->
+  <rect width="800" height="600" fill="url(#venueBg)"/>
+
+  <!-- Back wall of stage -->
+  <rect x="80" y="30" width="640" height="300" fill="#2A1212" opacity="0.5"/>
+
+  <!-- Stage floor/platform -->
+  <path d="M50,330 L750,330 L800,420 L0,420 Z" fill="url(#stageFloor)"/>
+  <line x1="50" y1="330" x2="750" y2="330" stroke="#C9A84C" stroke-width="1" opacity="0.3"/>
+
+  <!-- Backdrop curtain/drape suggestion -->
+  <rect x="80" y="30" width="120" height="300" fill="url(#curtainL)"/>
+  <rect x="600" y="30" width="120" height="300" fill="url(#curtainR)"/>
+
+  <!-- Curtain folds on left -->
+  <path d="M80,30 Q95,180 85,330" fill="none" stroke="#5C1A1A" stroke-width="1" opacity="0.3"/>
+  <path d="M110,30 Q120,180 115,330" fill="none" stroke="#5C1A1A" stroke-width="0.8" opacity="0.2"/>
+  <path d="M140,30 Q145,180 142,330" fill="none" stroke="#5C1A1A" stroke-width="0.6" opacity="0.15"/>
+
+  <!-- Curtain folds on right -->
+  <path d="M720,30 Q710,180 718,330" fill="none" stroke="#5C1A1A" stroke-width="1" opacity="0.3"/>
+  <path d="M690,30 Q685,180 688,330" fill="none" stroke="#5C1A1A" stroke-width="0.8" opacity="0.2"/>
+  <path d="M660,30 Q658,180 659,330" fill="none" stroke="#5C1A1A" stroke-width="0.6" opacity="0.15"/>
+
+  <!-- Spotlight beams from above -->
+  <!-- Beam 1 -->
+  <polygon points="340,0 300,0 250,330 420,330" fill="url(#spotlight1)" opacity="0.3"/>
+  <!-- Beam 2 -->
+  <polygon points="500,0 460,0 380,330 550,330" fill="url(#spotlight2)" opacity="0.25"/>
+
+  <!-- Atmospheric haze in light -->
+  <ellipse cx="380" cy="150" rx="200" ry="120" fill="#D4600A" opacity="0.06" filter="url(#haze)"/>
+  <ellipse cx="420" cy="200" rx="150" ry="80" fill="#C9A84C" opacity="0.05" filter="url(#haze)"/>
+
+  <!-- ===== SEATED MUSICIAN SILHOUETTE ===== -->
+  <g opacity="0.85">
+    <!-- Seated body -->
+    <path d="M360,180 Q370,160 380,155 Q395,148 405,155 Q415,162 410,180 L415,220 Q418,250 415,280 L420,320 L345,320 L350,280 Q348,250 350,220 Z" fill="#1A0808"/>
+    <!-- Head -->
+    <ellipse cx="387" cy="142" rx="18" ry="20" fill="#1A0808"/>
+    <!-- Hair/turban suggestion -->
+    <path d="M370,135 Q375,120 390,118 Q405,120 408,135" fill="#1A0808"/>
+
+    <!-- Left arm (holding sitar neck) -->
+    <path d="M358,190 Q340,200 320,195 Q300,190 285,170 Q280,165 282,160" fill="#1A0808"/>
+    <!-- Right arm (plucking) -->
+    <path d="M410,200 Q420,210 425,230 Q428,245 430,260" fill="#1A0808"/>
+    <!-- Right hand -->
+    <ellipse cx="430" cy="265" rx="8" ry="6" fill="#1A0808"/>
+
+    <!-- Crossed legs -->
+    <path d="M345,310 Q330,320 325,330 L420,330 Q430,320 420,310" fill="#1A0808"/>
+  </g>
+
+  <!-- ===== SITAR SILHOUETTE ===== -->
+  <g opacity="0.8">
+    <!-- Sitar gourd -->
+    <ellipse cx="430" cy="280" rx="40" ry="35" fill="#1A0808"/>
+    <!-- Sitar neck going up-left -->
+    <path d="M405,260 L280,130 L286,125 L412,252" fill="#1A0808"/>
+    <!-- Sitar tumba (upper gourd) -->
+    <ellipse cx="280" cy="128" rx="18" ry="15" fill="#1A0808"/>
+    <!-- Sitar pegbox -->
+    <path d="M265,118 Q260,100 270,90 Q280,85 290,95 Q295,105 290,118" fill="#1A0808"/>
+
+    <!-- String glints -->
+    <line x1="285" y1="125" x2="425" y2="272" stroke="#C9A84C" stroke-width="0.5" opacity="0.25"/>
+    <line x1="283" y1="128" x2="420" y2="275" stroke="#C9A84C" stroke-width="0.4" opacity="0.2"/>
+  </g>
+
+  <!-- Tabla set beside musician -->
+  <g opacity="0.6">
+    <!-- Dayan (right tabla) -->
+    <ellipse cx="480" cy="310" rx="18" ry="10" fill="#1A0808"/>
+    <path d="M462,310 L464,290 Q471,285 480,283 Q489,285 496,290 L498,310" fill="#1A0808"/>
+    <ellipse cx="480" cy="290" rx="16" ry="8" fill="#2A1515"/>
+    <!-- Bayan (left tabla) -->
+    <ellipse cx="515" cy="315" rx="22" ry="12" fill="#1A0808"/>
+    <path d="M493,315 L496,292 Q504,286 515,284 Q526,286 534,292 L537,315" fill="#1A0808"/>
+  </g>
+
+  <!-- Tanpura silhouette behind (accompanist suggestion) -->
+  <g opacity="0.3">
+    <path d="M560,320 L555,120 Q555,100 565,100 Q575,100 575,120 L570,320" fill="#1A0808"/>
+    <ellipse cx="565" cy="320" rx="25" ry="20" fill="#1A0808"/>
+  </g>
+
+  <!-- Light hitting musician - warm rim light -->
+  <path d="M370,135 Q375,120 390,118 Q405,120 408,135 Q415,145 415,160" fill="none" stroke="#D4600A" stroke-width="1" opacity="0.25"/>
+  <path d="M415,180 L418,220 Q420,240 418,260" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.15"/>
+
+  <!-- Small lamp/diya on stage -->
+  <ellipse cx="320" cy="325" rx="6" ry="3" fill="#C9A84C" opacity="0.4"/>
+  <path d="M318,323 Q320,316 322,323" fill="#D4600A" opacity="0.5"/>
+  <ellipse cx="320" cy="318" rx="3" ry="4" fill="#C9A84C" opacity="0.2" filter="url(#softBlur)"/>
+
+  <!-- ===== AUDIENCE SILHOUETTES ===== -->
+  <g filter="url(#audienceBlur)">
+    <!-- Front row -->
+    <g opacity="0.7" fill="#0A0505">
+      <!-- Person 1 -->
+      <ellipse cx="80" cy="440" rx="22" ry="25" />
+      <rect x="55" y="460" width="50" height="60" rx="8"/>
+      <!-- Person 2 -->
+      <ellipse cx="150" cy="445" rx="20" ry="23"/>
+      <rect x="127" y="465" width="46" height="55" rx="8"/>
+      <!-- Person 3 -->
+      <ellipse cx="220" cy="438" rx="21" ry="24"/>
+      <rect x="196" y="458" width="48" height="62" rx="8"/>
+      <!-- Person 4 -->
+      <ellipse cx="300" cy="442" rx="20" ry="22"/>
+      <rect x="277" y="460" width="46" height="58" rx="8"/>
+      <!-- Person 5 -->
+      <ellipse cx="380" cy="445" rx="22" ry="25"/>
+      <rect x="355" y="465" width="50" height="55" rx="8"/>
+      <!-- Person 6 -->
+      <ellipse cx="460" cy="440" rx="21" ry="24"/>
+      <rect x="436" y="460" width="48" height="60" rx="8"/>
+      <!-- Person 7 -->
+      <ellipse cx="540" cy="443" rx="20" ry="23"/>
+      <rect x="517" y="462" width="46" height="58" rx="8"/>
+      <!-- Person 8 -->
+      <ellipse cx="620" cy="438" rx="22" ry="25"/>
+      <rect x="595" y="458" width="50" height="62" rx="8"/>
+      <!-- Person 9 -->
+      <ellipse cx="700" cy="442" rx="21" ry="24"/>
+      <rect x="676" y="462" width="48" height="58" rx="8"/>
+    </g>
+
+    <!-- Back row (darker, slightly higher) -->
+    <g opacity="0.5" fill="#080303">
+      <ellipse cx="120" cy="488" rx="20" ry="22"/>
+      <rect x="97" y="506" width="46" height="60" rx="8"/>
+      <ellipse cx="190" cy="492" rx="22" ry="24"/>
+      <rect x="165" y="512" width="50" height="55" rx="8"/>
+      <ellipse cx="270" cy="486" rx="21" ry="23"/>
+      <rect x="246" y="505" width="48" height="62" rx="8"/>
+      <ellipse cx="350" cy="490" rx="20" ry="22"/>
+      <rect x="327" y="508" width="46" height="58" rx="8"/>
+      <ellipse cx="430" cy="488" rx="22" ry="24"/>
+      <rect x="405" y="508" width="50" height="55" rx="8"/>
+      <ellipse cx="510" cy="492" rx="21" ry="23"/>
+      <rect x="486" y="512" width="48" height="55" rx="8"/>
+      <ellipse cx="590" cy="486" rx="20" ry="22"/>
+      <rect x="567" y="504" width="46" height="62" rx="8"/>
+      <ellipse cx="670" cy="490" rx="22" ry="24"/>
+      <rect x="645" y="510" width="50" height="56" rx="8"/>
+    </g>
+
+    <!-- Third row hint -->
+    <g opacity="0.3" fill="#050202">
+      <ellipse cx="155" cy="535" rx="20" ry="22"/>
+      <ellipse cx="235" cy="538" rx="22" ry="24"/>
+      <ellipse cx="315" cy="533" rx="21" ry="23"/>
+      <ellipse cx="395" cy="536" rx="20" ry="22"/>
+      <ellipse cx="475" cy="538" rx="22" ry="24"/>
+      <ellipse cx="555" cy="534" rx="21" ry="23"/>
+      <ellipse cx="635" cy="537" rx="20" ry="22"/>
+    </g>
+  </g>
+
+  <!-- Light spill on audience -->
+  <ellipse cx="400" cy="460" rx="250" ry="80" fill="#D4600A" opacity="0.04" filter="url(#haze)"/>
+
+  <!-- Stage lights visible at top -->
+  <g opacity="0.6">
+    <circle cx="320" cy="8" r="6" fill="#D4600A"/>
+    <circle cx="320" cy="8" r="12" fill="#D4600A" opacity="0.15" filter="url(#softBlur)"/>
+    <circle cx="480" cy="8" r="6" fill="#C9A84C"/>
+    <circle cx="480" cy="8" r="12" fill="#C9A84C" opacity="0.15" filter="url(#softBlur)"/>
+    <circle cx="400" cy="5" r="4" fill="#D4600A" opacity="0.4"/>
+  </g>
+
+  <!-- Overall warm color grade -->
+  <rect width="800" height="600" fill="#D4600A" opacity="0.04"/>
+
+  <!-- Vignette -->
+  <radialGradient id="perfVignette" cx="0.5" cy="0.4" r="0.7">
+    <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="70%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
+  </radialGradient>
+  <rect width="800" height="600" fill="url(#perfVignette)"/>
+</svg>

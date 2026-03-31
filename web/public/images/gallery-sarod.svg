@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <!-- Room base -->
+    <linearGradient id="roomBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5E6C8"/>
+      <stop offset="50%" stop-color="#EDD9B3"/>
+      <stop offset="100%" stop-color="#E0CCA0"/>
+    </linearGradient>
+    <!-- Morning light from right -->
+    <linearGradient id="morningLight" x1="1" y1="0" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.4"/>
+      <stop offset="30%" stop-color="#D4600A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FDF6E3" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Window light radial -->
+    <radialGradient id="windowLight" cx="0.85" cy="0.25" r="0.6">
+      <stop offset="0%" stop-color="#FDF6E3" stop-opacity="0.6"/>
+      <stop offset="30%" stop-color="#C9A84C" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#E8D5A8" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Floor gradient -->
+    <linearGradient id="floorBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0CCA0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#5C1A1A" stop-opacity="0.15"/>
+    </linearGradient>
+    <!-- Persian rug pattern -->
+    <pattern id="rugPattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)">
+      <!-- Base -->
+      <rect width="60" height="60" fill="#5C1A1A" opacity="0.25"/>
+      <!-- Border lines -->
+      <rect x="2" y="2" width="56" height="56" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.2"/>
+      <rect x="6" y="6" width="48" height="48" fill="none" stroke="#D4600A" stroke-width="0.5" opacity="0.15"/>
+      <!-- Central medallion -->
+      <circle cx="30" cy="30" r="12" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.2"/>
+      <circle cx="30" cy="30" r="6" fill="#D4600A" opacity="0.06"/>
+      <!-- Corner motifs -->
+      <path d="M8,8 L15,15 M52,8 L45,15 M8,52 L15,45 M52,52 L45,45" stroke="#C9A84C" stroke-width="0.4" opacity="0.15"/>
+      <!-- Small flowers -->
+      <circle cx="15" cy="15" r="2" fill="#D4600A" opacity="0.08"/>
+      <circle cx="45" cy="15" r="2" fill="#D4600A" opacity="0.08"/>
+      <circle cx="15" cy="45" r="2" fill="#D4600A" opacity="0.08"/>
+      <circle cx="45" cy="45" r="2" fill="#D4600A" opacity="0.08"/>
+    </pattern>
+    <!-- Rug base -->
+    <linearGradient id="rugBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5C1A1A" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#3D1111" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#5C1A1A" stop-opacity="0.3"/>
+    </linearGradient>
+    <!-- Sarod wood -->
+    <linearGradient id="sarodWood" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#8B4513"/>
+      <stop offset="30%" stop-color="#6B3410"/>
+      <stop offset="60%" stop-color="#8B4513"/>
+      <stop offset="100%" stop-color="#5C1A1A"/>
+    </linearGradient>
+    <!-- Goatskin membrane -->
+    <radialGradient id="membrane" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#F5E6C8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#E0CCA0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0.3"/>
+    </radialGradient>
+    <!-- Membrane reflection -->
+    <radialGradient id="membraneReflect" cx="0.6" cy="0.35" r="0.4">
+      <stop offset="0%" stop-color="#FDF6E3" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FDF6E3" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Metal fingerboard -->
+    <linearGradient id="fingerboard" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A0A0A0" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#D0D0D0" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#B0B0B0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#808080" stop-opacity="0.5"/>
+    </linearGradient>
+    <!-- Blur filters -->
+    <filter id="dofFar">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="dofMid">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="softGlow2">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <!-- Wall color -->
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF6E3"/>
+      <stop offset="100%" stop-color="#EDD9B3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base room color -->
+  <rect width="800" height="600" fill="url(#roomBg)"/>
+
+  <!-- Wall -->
+  <rect x="0" y="0" width="800" height="280" fill="url(#wallGrad)" opacity="0.5"/>
+
+  <!-- Floor -->
+  <rect x="0" y="280" width="800" height="320" fill="url(#floorBg)"/>
+
+  <!-- ===== WINDOW (right side) ===== -->
+  <!-- Window frame -->
+  <rect x="580" y="30" width="200" height="250" rx="3" fill="#5C1A1A" opacity="0.15"/>
+  <!-- Window pane -->
+  <rect x="590" y="40" width="180" height="230" fill="#FDF6E3" opacity="0.6"/>
+  <!-- Window divider -->
+  <line x1="680" y1="40" x2="680" y2="270" stroke="#5C1A1A" stroke-width="3" opacity="0.12"/>
+  <line x1="590" y1="155" x2="770" y2="155" stroke="#5C1A1A" stroke-width="3" opacity="0.12"/>
+  <!-- Outside light/sky -->
+  <rect x="590" y="40" width="180" height="230" fill="#C9A84C" opacity="0.12"/>
+
+  <!-- Light rays from window -->
+  <g opacity="0.18">
+    <polygon points="590,60 770,60 600,400 300,400" fill="#C9A84C"/>
+    <polygon points="590,100 770,100 550,430 250,430" fill="#C9A84C" opacity="0.6"/>
+    <polygon points="590,160 770,160 500,460 200,460" fill="#C9A84C" opacity="0.4"/>
+  </g>
+
+  <!-- Window light glow -->
+  <rect width="800" height="600" fill="url(#windowLight)"/>
+  <rect width="800" height="600" fill="url(#morningLight)"/>
+
+  <!-- Warm light patch on floor from window -->
+  <path d="M350,320 L650,300 L600,520 L200,520 Z" fill="#C9A84C" opacity="0.08"/>
+
+  <!-- ===== PERSIAN RUG ===== -->
+  <!-- Rug shadow -->
+  <ellipse cx="350" cy="440" rx="280" ry="120" fill="#3D1111" opacity="0.06"/>
+  <!-- Rug shape (rectangular with perspective) -->
+  <path d="M80,320 L620,300 L640,530 L60,550 Z" fill="url(#rugBase)"/>
+  <path d="M80,320 L620,300 L640,530 L60,550 Z" fill="url(#rugPattern)"/>
+  <!-- Rug border -->
+  <path d="M80,320 L620,300 L640,530 L60,550 Z" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.15"/>
+  <path d="M95,328 L608,309 L627,522 L75,541 Z" fill="none" stroke="#D4600A" stroke-width="0.8" opacity="0.1"/>
+  <!-- Rug center medallion -->
+  <ellipse cx="350" cy="415" rx="80" ry="50" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.12"/>
+  <ellipse cx="350" cy="415" rx="50" ry="30" fill="none" stroke="#D4600A" stroke-width="0.6" opacity="0.1"/>
+  <ellipse cx="350" cy="415" rx="20" ry="12" fill="#C9A84C" opacity="0.04"/>
+  <!-- Rug fringe -->
+  <g opacity="0.15" stroke="#C9A84C" stroke-width="0.6">
+    <line x1="60" y1="550" x2="55" y2="562"/>
+    <line x1="75" y1="549" x2="70" y2="561"/>
+    <line x1="90" y1="548" x2="85" y2="560"/>
+    <line x1="105" y1="547" x2="100" y2="559"/>
+    <line x1="120" y1="546" x2="115" y2="558"/>
+  </g>
+
+  <!-- ===== SAROD ===== -->
+  <g transform="translate(250, 240) rotate(-15, 100, 150)">
+    <!-- Sarod resonating body -->
+    <ellipse cx="100" cy="230" rx="75" ry="65" fill="url(#sarodWood)"/>
+    <!-- Body highlight -->
+    <ellipse cx="80" cy="220" rx="30" ry="25" fill="#C9A84C" opacity="0.1"/>
+
+    <!-- Goatskin membrane -->
+    <ellipse cx="100" cy="210" rx="55" ry="42" fill="url(#membrane)"/>
+    <!-- Morning light reflection on membrane -->
+    <ellipse cx="115" cy="200" rx="25" ry="18" fill="url(#membraneReflect)"/>
+    <!-- Secondary reflection -->
+    <ellipse cx="90" cy="218" rx="12" ry="8" fill="#FDF6E3" opacity="0.12"/>
+    <!-- Membrane edge shadow -->
+    <ellipse cx="100" cy="210" rx="55" ry="42" fill="none" stroke="#5C1A1A" stroke-width="0.5" opacity="0.2"/>
+
+    <!-- Bridge -->
+    <rect x="80" y="205" width="40" height="4" rx="1" fill="#8B4513" opacity="0.5"/>
+    <rect x="82" y="205" width="36" height="2" rx="0.5" fill="#C9A84C" opacity="0.3"/>
+
+    <!-- Metal fingerboard plate -->
+    <path d="M88,30 L112,30 L118,210 L82,210 Z" fill="url(#fingerboard)"/>
+    <!-- Fingerboard highlight (light reflection) -->
+    <path d="M96,30 L102,30 L105,210 L93,210 Z" fill="white" opacity="0.06"/>
+
+    <!-- Neck/dandi -->
+    <rect x="92" y="-30" width="16" height="60" rx="4" fill="#5C1A1A" opacity="0.55"/>
+
+    <!-- Pegbox head -->
+    <path d="M88,-30 Q100,-55 112,-30" fill="#3D1111" opacity="0.5"/>
+    <ellipse cx="100" cy="-35" rx="15" ry="10" fill="#3D1111" opacity="0.45"/>
+
+    <!-- Tuning pegs -->
+    <ellipse cx="85" cy="-15" rx="5" ry="3" fill="#3D1111" opacity="0.4"/>
+    <ellipse cx="115" cy="-15" rx="5" ry="3" fill="#3D1111" opacity="0.4"/>
+    <ellipse cx="83" cy="0" rx="5" ry="3" fill="#3D1111" opacity="0.35"/>
+    <ellipse cx="117" cy="0" rx="5" ry="3" fill="#3D1111" opacity="0.35"/>
+    <ellipse cx="85" cy="15" rx="5" ry="3" fill="#3D1111" opacity="0.35"/>
+    <ellipse cx="115" cy="15" rx="5" ry="3" fill="#3D1111" opacity="0.35"/>
+
+    <!-- Strings -->
+    <line x1="94" y1="-30" x2="88" y2="208" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+    <line x1="98" y1="-30" x2="95" y2="208" stroke="#C9A84C" stroke-width="0.4" opacity="0.35"/>
+    <line x1="102" y1="-30" x2="105" y2="208" stroke="#C9A84C" stroke-width="0.4" opacity="0.35"/>
+    <line x1="106" y1="-30" x2="112" y2="208" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+
+    <!-- Sympathetic string pegs along side -->
+    <circle cx="78" cy="80" r="2.5" fill="#3D1111" opacity="0.3"/>
+    <circle cx="76" cy="100" r="2.5" fill="#3D1111" opacity="0.3"/>
+    <circle cx="75" cy="120" r="2.5" fill="#3D1111" opacity="0.3"/>
+    <circle cx="74" cy="140" r="2.5" fill="#3D1111" opacity="0.3"/>
+
+    <!-- Decorative inlay on body bottom -->
+    <circle cx="100" cy="260" r="10" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.15"/>
+    <circle cx="100" cy="260" r="5" fill="#C9A84C" opacity="0.04"/>
+
+    <!-- Light catching on metal plate edge -->
+    <line x1="118" y1="60" x2="118" y2="180" stroke="#FDF6E3" stroke-width="0.5" opacity="0.15"/>
+  </g>
+
+  <!-- Sarod shadow on rug -->
+  <ellipse cx="370" cy="480" rx="100" ry="20" fill="#3D1111" opacity="0.08"/>
+
+  <!-- ===== ROOM DETAILS ===== -->
+
+  <!-- Modern side table (far left, slightly blurred) -->
+  <g filter="url(#dofMid)" opacity="0.4">
+    <rect x="20" y="200" width="60" height="4" rx="1" fill="#3D1111" opacity="0.3"/>
+    <rect x="25" y="204" width="4" height="120" fill="#3D1111" opacity="0.25"/>
+    <rect x="71" y="204" width="4" height="120" fill="#3D1111" opacity="0.25"/>
+    <!-- Small plant -->
+    <rect x="38" y="182" width="16" height="18" rx="3" fill="#5C1A1A" opacity="0.2"/>
+    <ellipse cx="46" cy="177" rx="12" ry="10" fill="#1A4A4A" opacity="0.2"/>
+  </g>
+
+  <!-- Wall art (minimalist, blurred) -->
+  <g filter="url(#dofFar)" opacity="0.25">
+    <rect x="180" y="60" width="80" height="100" rx="2" fill="#3D1111" opacity="0.15"/>
+    <rect x="185" y="65" width="70" height="90" fill="#FDF6E3" opacity="0.3"/>
+    <circle cx="220" cy="110" r="20" fill="none" stroke="#D4600A" stroke-width="0.8" opacity="0.3"/>
+  </g>
+
+  <!-- Window sill detail -->
+  <rect x="580" y="270" width="200" height="6" fill="#E8D5A8" opacity="0.3"/>
+  <rect x="580" y="270" width="200" height="1.5" fill="#C9A84C" opacity="0.15"/>
+
+  <!-- Curtain suggestion on window right -->
+  <path d="M770,40 Q785,40 785,55 L785,265 Q785,275 775,275 L770,275 Z" fill="#FDF6E3" opacity="0.3"/>
+  <path d="M775,40 Q780,150 778,270" fill="none" stroke="#E8D5A8" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Dust motes in morning light -->
+  <g opacity="0.35">
+    <circle cx="550" cy="120" r="1.2" fill="#C9A84C"/>
+    <circle cx="600" cy="180" r="0.8" fill="#C9A84C"/>
+    <circle cx="520" cy="200" r="1" fill="#C9A84C"/>
+    <circle cx="580" cy="250" r="1.3" fill="#C9A84C"/>
+    <circle cx="640" cy="140" r="0.7" fill="#C9A84C"/>
+    <circle cx="500" cy="300" r="1.1" fill="#D4600A"/>
+    <circle cx="560" cy="320" r="0.9" fill="#C9A84C"/>
+    <circle cx="620" cy="280" r="1.4" fill="#C9A84C"/>
+    <circle cx="480" cy="160" r="0.8" fill="#D4600A"/>
+    <circle cx="540" cy="350" r="1" fill="#C9A84C"/>
+  </g>
+
+  <!-- Floor baseboard line -->
+  <line x1="0" y1="280" x2="800" y2="280" stroke="#5C1A1A" stroke-width="1" opacity="0.08"/>
+
+  <!-- Warm morning overlay -->
+  <rect width="800" height="600" fill="#D4600A" opacity="0.03"/>
+
+  <!-- Depth of field overlays -->
+  <!-- Left edge blur -->
+  <linearGradient id="dofLeft" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#EDD9B3" stop-opacity="0.35"/>
+    <stop offset="30%" stop-color="#EDD9B3" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="800" height="600" fill="url(#dofLeft)"/>
+
+  <!-- Bottom edge blur -->
+  <linearGradient id="dofBottom" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%" stop-color="#E0CCA0" stop-opacity="0.2"/>
+    <stop offset="20%" stop-color="#E0CCA0" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="800" height="600" fill="url(#dofBottom)"/>
+
+  <!-- Vignette -->
+  <radialGradient id="sarodVignette" cx="0.5" cy="0.45" r="0.7">
+    <stop offset="0%" stop-color="#FDF6E3" stop-opacity="0"/>
+    <stop offset="70%" stop-color="#FDF6E3" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3D1111" stop-opacity="0.2"/>
+  </radialGradient>
+  <rect width="800" height="600" fill="url(#sarodVignette)"/>
+</svg>

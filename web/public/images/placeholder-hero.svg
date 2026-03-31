@@ -1,0 +1,19 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#3D1111"/>
+  <rect width="1920" height="1080" fill="url(#heroGrad)" opacity="0.5"/>
+  <!-- Jali pattern suggestion -->
+  <circle cx="960" cy="540" r="300" stroke="#C9A84C" stroke-width="1" opacity="0.15"/>
+  <circle cx="960" cy="540" r="200" stroke="#C9A84C" stroke-width="1" opacity="0.12"/>
+  <circle cx="960" cy="540" r="100" stroke="#C9A84C" stroke-width="1" opacity="0.1"/>
+  <!-- Sitar silhouette suggestion -->
+  <ellipse cx="960" cy="500" rx="40" ry="180" fill="#C9A84C" opacity="0.08"/>
+  <circle cx="960" cy="340" r="60" fill="#C9A84C" opacity="0.06"/>
+  <text x="960" y="560" text-anchor="middle" fill="#FDF6E3" font-family="serif" font-size="18" opacity="0.3">Kalpanik — Sacred Geometry meets Bay Area Craft</text>
+  <defs>
+    <radialGradient id="heroGrad" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#D4600A" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#5C1A1A" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1A4A4A" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+</svg>

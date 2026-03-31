@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" width="1920" height="600">
+  <defs>
+    <!-- Deep maroon base -->
+    <linearGradient id="vhBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3D1111"/>
+      <stop offset="50%" stop-color="#5C1A1A"/>
+      <stop offset="100%" stop-color="#3D1111"/>
+    </linearGradient>
+
+    <!-- Gold center glow -->
+    <radialGradient id="vhGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#D4600A" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3D1111" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Shallow depth blur (foreground) -->
+    <filter id="vhBlurFg">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <!-- Shallow depth blur (background) -->
+    <filter id="vhBlurBg">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="vhSoftGlow">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+
+    <!-- Mandala pattern -->
+    <pattern id="mandalaGrid" x="0" y="0" width="300" height="300" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#C9A84C" opacity="0.06">
+        <circle cx="150" cy="150" r="140" stroke-width="1"/>
+        <circle cx="150" cy="150" r="120" stroke-width="0.8"/>
+        <circle cx="150" cy="150" r="100" stroke-width="0.8"/>
+        <circle cx="150" cy="150" r="80" stroke-width="0.6"/>
+        <circle cx="150" cy="150" r="60" stroke-width="0.6"/>
+        <circle cx="150" cy="150" r="40" stroke-width="0.5"/>
+        <circle cx="150" cy="150" r="20" stroke-width="0.5"/>
+        <!-- Radial lines -->
+        <line x1="150" y1="10" x2="150" y2="290" stroke-width="0.5"/>
+        <line x1="10" y1="150" x2="290" y2="150" stroke-width="0.5"/>
+        <line x1="51" y1="51" x2="249" y2="249" stroke-width="0.5"/>
+        <line x1="249" y1="51" x2="51" y2="249" stroke-width="0.5"/>
+        <!-- 8 more radial lines -->
+        <line x1="150" y1="10" x2="150" y2="290" stroke-width="0.3" transform="rotate(22.5, 150, 150)"/>
+        <line x1="10" y1="150" x2="290" y2="150" stroke-width="0.3" transform="rotate(22.5, 150, 150)"/>
+        <line x1="51" y1="51" x2="249" y2="249" stroke-width="0.3" transform="rotate(22.5, 150, 150)"/>
+        <line x1="249" y1="51" x2="51" y2="249" stroke-width="0.3" transform="rotate(22.5, 150, 150)"/>
+      </g>
+    </pattern>
+
+    <!-- String highlight gradient -->
+    <linearGradient id="stringGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#C9A84C" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#FDF6E3" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#C9A84C" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Vignette -->
+    <radialGradient id="vhVignette" cx="0.5" cy="0.5" r="0.65">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3D1111" stop-opacity="0.7"/>
+    </radialGradient>
+
+    <!-- Lotus petal gradient -->
+    <radialGradient id="lotusGrad" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#D4600A" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Deep maroon base -->
+  <rect width="1920" height="600" fill="url(#vhBase)"/>
+
+  <!-- Mandala background pattern -->
+  <rect width="1920" height="600" fill="url(#mandalaGrid)"/>
+
+  <!-- Center glow -->
+  <rect width="1920" height="600" fill="url(#vhGlow)"/>
+
+  <!-- Central Lotus Mandala (geometric) -->
+  <g transform="translate(960, 300)" opacity="0.15">
+    <!-- Outer lotus ring - 16 petals -->
+    <g fill="url(#lotusGrad)" stroke="#C9A84C" stroke-width="0.8">
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(22.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(45)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(67.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(90)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(112.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(135)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(157.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(180)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(202.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(225)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(247.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(270)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(292.5)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(315)"/>
+      <path d="M0 -200 Q30 -120 0 -80 Q-30 -120 0 -200Z" transform="rotate(337.5)"/>
+    </g>
+    <!-- Inner lotus ring - 8 petals, wider -->
+    <g fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.8">
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(45)"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(90)"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(135)"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(180)"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(225)"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(270)"/>
+      <path d="M0 -130 Q40 -70 0 -30 Q-40 -70 0 -130Z" transform="rotate(315)"/>
+    </g>
+    <!-- Center circles -->
+    <circle r="25" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+    <circle r="12" fill="#C9A84C" opacity="0.15"/>
+    <circle r="5" fill="#C9A84C" opacity="0.3"/>
+  </g>
+
+  <!-- Larger mandala circles (background, blurred) -->
+  <g filter="url(#vhBlurBg)" opacity="0.08">
+    <circle cx="960" cy="300" r="260" fill="none" stroke="#C9A84C" stroke-width="2"/>
+    <circle cx="960" cy="300" r="280" fill="none" stroke="#C9A84C" stroke-width="1"/>
+  </g>
+
+  <!-- Sitar strings close-up (diagonal across the frame) -->
+  <!-- Background strings (blurred - depth of field) -->
+  <g filter="url(#vhBlurBg)" opacity="0.4">
+    <line x1="300" y1="-20" x2="1600" y2="620" stroke="#C9A84C" stroke-width="1.5"/>
+    <line x1="340" y1="-20" x2="1640" y2="620" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="380" y1="-20" x2="1680" y2="620" stroke="#C9A84C" stroke-width="0.8"/>
+  </g>
+
+  <!-- In-focus strings (sharp, center of frame) -->
+  <g opacity="0.7">
+    <line x1="440" y1="-20" x2="1740" y2="620" stroke="url(#stringGlow)" stroke-width="2"/>
+    <line x1="470" y1="-20" x2="1770" y2="620" stroke="url(#stringGlow)" stroke-width="1.8"/>
+    <line x1="500" y1="-20" x2="1800" y2="620" stroke="url(#stringGlow)" stroke-width="1.5"/>
+    <line x1="530" y1="-20" x2="1830" y2="620" stroke="url(#stringGlow)" stroke-width="1.2"/>
+  </g>
+
+  <!-- String light reflections -->
+  <g filter="url(#vhSoftGlow)">
+    <ellipse cx="800" cy="200" rx="3" ry="8" fill="#FDF6E3" opacity="0.6" transform="rotate(32, 800, 200)"/>
+    <ellipse cx="1000" cy="310" rx="3" ry="8" fill="#FDF6E3" opacity="0.5" transform="rotate(32, 1000, 310)"/>
+    <ellipse cx="1200" cy="420" rx="3" ry="8" fill="#FDF6E3" opacity="0.4" transform="rotate(32, 1200, 420)"/>
+    <ellipse cx="850" cy="230" rx="2" ry="6" fill="#C9A84C" opacity="0.5" transform="rotate(32, 850, 230)"/>
+    <ellipse cx="1100" cy="370" rx="2" ry="6" fill="#C9A84C" opacity="0.4" transform="rotate(32, 1100, 370)"/>
+  </g>
+
+  <!-- Foreground strings (blurred - shallow depth) -->
+  <g filter="url(#vhBlurFg)" opacity="0.25">
+    <line x1="570" y1="-20" x2="1870" y2="620" stroke="#C9A84C" stroke-width="3"/>
+    <line x1="620" y1="-20" x2="1920" y2="620" stroke="#C9A84C" stroke-width="4"/>
+  </g>
+
+  <!-- Fret crossing the strings (in focus) -->
+  <g opacity="0.35">
+    <rect x="750" y="160" width="420" height="6" rx="2" fill="#5C1A1A" transform="rotate(-58, 960, 300)"/>
+    <rect x="750" y="160" width="420" height="2" rx="1" fill="#C9A84C" opacity="0.3" transform="rotate(-58, 960, 300)"/>
+  </g>
+
+  <!-- Atmospheric warm tint -->
+  <rect width="1920" height="600" fill="#D4600A" opacity="0.06"/>
+
+  <!-- Top edge fade to deep maroon -->
+  <rect width="1920" height="80" fill="#3D1111" opacity="0.4"/>
+  <rect width="1920" height="40" fill="#3D1111" opacity="0.2" y="80"/>
+
+  <!-- Bottom edge fade -->
+  <rect width="1920" height="80" y="520" fill="#3D1111" opacity="0.4"/>
+  <rect width="1920" height="40" y="480" fill="#3D1111" opacity="0.2"/>
+
+  <!-- Vignette -->
+  <rect width="1920" height="600" fill="url(#vhVignette)"/>
+</svg>
