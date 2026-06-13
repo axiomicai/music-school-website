@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./providers";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -25,8 +26,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Kalpanik — Sitar & Sarod Music School | Bay Area, Fremont",
-    template: "%s | Kalpanik Music School",
+    default: "Path of Raga — Sitar & Sarod Music School | Bay Area, Fremont",
+    template: "%s | Path of Raga",
   },
   description:
     "Learn Sitar and Sarod in the authentic guru-shishya tradition. Bay Area Indian classical music school in Fremont, California. Beginner to advanced instruction.",
@@ -37,10 +38,14 @@ export const metadata: Metadata = {
     "sitar classes near me",
     "Hindustani music Bay Area",
   ],
+  icons: {
+    icon: "/images/icon.png",
+    apple: "/images/icon.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Kalpanik Music School",
+    siteName: "Path of Raga",
   },
 };
 
@@ -52,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
       <body className="font-[family-name:var(--font-body)] antialiased">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

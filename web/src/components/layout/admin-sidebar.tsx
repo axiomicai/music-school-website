@@ -8,26 +8,20 @@ import { cn } from "@/lib/utils";
 import {
   ExternalLink,
   LayoutDashboard,
-  Users,
-  Calendar,
-  FileText,
+  ImageIcon,
   Video,
-  MessageSquareQuote,
-  CreditCard,
-  Mail,
+  Wallet,
+  CalendarDays,
   Menu,
   X,
 } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { label: "Students", href: "/admin/students", icon: Users },
-  { label: "Schedule", href: "/admin/schedule", icon: Calendar },
-  { label: "Content", href: "/admin/content", icon: FileText },
+  { label: "Photos", href: "/admin/photos", icon: ImageIcon },
   { label: "Videos", href: "/admin/videos", icon: Video },
-  { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
-  { label: "Payments", href: "/admin/payments", icon: CreditCard },
-  { label: "Email", href: "/admin/email", icon: Mail },
+  { label: "Fees & Policies", href: "/admin/fees", icon: Wallet },
+  { label: "Events", href: "/admin/events", icon: CalendarDays },
 ];
 
 export function AdminSidebar() {
@@ -43,9 +37,9 @@ export function AdminSidebar() {
     <div className="flex h-full flex-col">
       {/* Brand */}
       <div className="flex items-center gap-3 px-6 py-6 border-b border-white/10">
-        <Image src="/images/logo.svg" alt="" width={28} height={28} className="brightness-150" />
+        <Image src="/images/logo-light.png" alt="Path of Raga" width={32} height={32} className="h-8 w-8" />
         <span className="text-lg font-semibold text-ivory tracking-wide">
-          Kalpanik Admin
+          Path of Raga
         </span>
       </div>
 

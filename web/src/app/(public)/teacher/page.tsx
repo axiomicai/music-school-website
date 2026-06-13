@@ -65,7 +65,7 @@ export default function TeacherPage() {
       {/* Hero */}
       <section className="relative bg-gradient-to-br from-maroon-dark to-teal-dark py-20 md:py-28 lg:py-32 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: "url('/images/teacher-bg.svg')" }} />
-        <div className="absolute inset-0 jali-overlay opacity-10" />
+        <div className="absolute inset-0 alpona-overlay opacity-10" />
         <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <div className="w-28 h-28 md:w-36 md:h-36 rounded-full border-4 border-gold/50 bg-maroon/30 mx-auto mb-8 flex items-center justify-center">
@@ -156,7 +156,7 @@ export default function TeacherPage() {
             (title) => (
               <StaggerItem key={title}>
                 <div className="relative aspect-video bg-maroon-dark/90 rounded-xl overflow-hidden group cursor-pointer">
-                  <div className="absolute inset-0 jali-overlay opacity-10" />
+                  <div className="absolute inset-0 alpona-overlay opacity-10" />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
                     {/* Play button */}
                     <div className="w-16 h-16 rounded-full bg-saffron/90 flex items-center justify-center shadow-lg group-hover:bg-saffron transition-colors group-hover:scale-110 transform duration-200">
@@ -233,7 +233,7 @@ export default function TeacherPage() {
               all it takes to feel the difference.
             </p>
             <Link
-              href="/enroll"
+              href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-saffron px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
             >
               Book a Trial Lesson

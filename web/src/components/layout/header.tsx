@@ -11,10 +11,10 @@ const NAV_LINKS = [
   { href: "/teacher", label: "Teacher" },
   { href: "/approach", label: "Approach" },
   { href: "/schedule", label: "Schedule" },
-  { href: "/students", label: "Students" },
-  { href: "/concerts", label: "Concerts" },
-  { href: "/videos", label: "Videos" },
+  { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/videos", label: "Videos" },
+  { href: "/fees", label: "Fees" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -26,10 +26,10 @@ export function Header() {
       <nav className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Kalpanik Home">
-            <Image src="/images/logo.svg" alt="" width={36} height={36} className="group-hover:scale-105 transition-transform" />
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Path of Raga Home">
+            <Image src="/images/logo.png" alt="Path of Raga" width={40} height={40} className="h-10 w-10 group-hover:scale-105 transition-transform" />
             <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-maroon tracking-wide">
-              Kalpanik
+              Path of Raga
             </span>
           </Link>
 
@@ -49,7 +49,7 @@ export function Header() {
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
-              href="/enroll"
+              href="/contact"
               className="bg-saffron hover:bg-saffron-dark text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors"
             >
               Begin Your Journey
@@ -89,7 +89,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              href="/enroll"
+              href="/contact"
               className="mt-2 bg-saffron hover:bg-saffron-dark text-white px-5 py-2.5 rounded-lg text-base font-semibold transition-colors text-center"
               onClick={() => setMobileOpen(false)}
             >

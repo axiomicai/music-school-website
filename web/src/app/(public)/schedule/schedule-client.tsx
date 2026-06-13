@@ -96,7 +96,7 @@ function SlotCard({
           <AvailabilityIndicator enrolled={slot.enrolled} max={slot.maxStudents} />
         </div>
         <Link
-          href={`/enroll?slot=${slot.id}`}
+          href={`/contact?slot=${slot.id}`}
           className={cn(
             "inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors shrink-0",
             isFull
@@ -284,7 +284,7 @@ export function ScheduleClient() {
                                 max={slot.maxStudents}
                               />
                               <Link
-                                href={`/enroll?slot=${slot.id}`}
+                                href={`/contact?slot=${slot.id}`}
                                 className={cn(
                                   "inline-flex items-center justify-center rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors",
                                   isFull
@@ -321,7 +321,7 @@ export function ScheduleClient() {
               recommendation. Trial lessons are available for all new students.
             </p>
             <Link
-              href="/enroll"
+              href="/contact"
               className="inline-flex items-center justify-center rounded-lg bg-saffron px-8 py-3.5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark"
             >
               Enroll Now

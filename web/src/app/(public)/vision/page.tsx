@@ -307,7 +307,7 @@ export default function VisionPage() {
               there is a place for you at {SCHOOL.name}.
             </p>
             <Link
-              href="/enroll"
+              href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-saffron px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
             >
               Book a Trial Lesson

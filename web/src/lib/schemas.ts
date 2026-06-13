@@ -1,0 +1,36 @@
+import { z } from "zod";
+
+// Zod schemas validating admin mutation payloads (parsed in route handlers).
+
+export const photoCreateSchema = z.object({
+  storagePath: z.string().min(1),
+  altText: z.string().min(1, "Alt text is required").max(300),
+  caption: z.string().max(500).optional().nullable(),
+  sortOrder: z.number().int().optional(),
+});
+export type PhotoCreateInput = z.infer<typeof photoCreateSchema>;
+
+export const videoCreateSchema = z.object({
+  title: z.string().min(1, "Title is required").max(200),
+  url: z.string().url("Must be a valid URL"),
+  category: z.enum(["Teacher", "Student"]),
+});
+export type VideoCreateInput = z.infer<typeof videoCreateSchema>;
+
+export const feesUpdateSchema = z.object({
+  hourlyRate: z.number().min(0).max(100000),
+  halfHourlyRate: z.number().min(0).max(100000),
+  policyText: z.string().max(5000),
+});
+export type FeesUpdateInput = z.infer<typeof feesUpdateSchema>;
+
+export const eventCreateSchema = z.object({
+  title: z.string().min(1, "Title is required").max(200),
+  startsAt: z.string().datetime({ offset: true }).or(z.string().min(1)),
+  location: z.string().min(1, "Location is required").max(500),
+  description: z.string().max(5000).optional().nullable(),
+});
+export type EventCreateInput = z.infer<typeof eventCreateSchema>;
+
+export const eventUpdateSchema = eventCreateSchema;
+export type EventUpdateInput = z.infer<typeof eventUpdateSchema>;

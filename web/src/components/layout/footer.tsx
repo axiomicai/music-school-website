@@ -8,18 +8,17 @@ const FOOTER_LINKS = {
     { href: "/vision", label: "Our Vision" },
     { href: "/teacher", label: "Teacher Profile" },
     { href: "/approach", label: "Our Approach" },
-    { href: "/students", label: "Student Community" },
+    { href: "/testimonials", label: "Testimonials" },
   ],
   learn: [
     { href: "/schedule", label: "Class Schedule" },
-    { href: "/enroll", label: "Enroll & Pay" },
-    { href: "/testimonials", label: "Testimonials" },
+    { href: "/fees", label: "Fees & Policies" },
     { href: "/videos", label: "Video Gallery" },
+    { href: "/gallery", label: "Photo Gallery" },
   ],
   connect: [
-    { href: "/concerts", label: "Concerts" },
+    { href: "/events", label: "Events" },
     { href: "/contact", label: "Contact Us" },
-    { href: "/gallery", label: "Photo Gallery" },
   ],
 };
 
@@ -34,9 +33,9 @@ export function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <Image src="/images/logo.svg" alt="" width={32} height={32} className="brightness-150" />
+              <Image src="/images/logo-light.png" alt="Path of Raga" width={36} height={36} className="h-9 w-9" />
               <span className="font-[family-name:var(--font-display)] text-xl font-bold text-ivory tracking-wide">
-                Kalpanik
+                Path of Raga
               </span>
             </Link>
             <p className="text-ivory/70 text-sm leading-relaxed mb-4">
@@ -146,7 +145,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-ivory/50">
-            &copy; {new Date().getFullYear()} Kalpanik Music School. All rights reserved.
+            &copy; {new Date().getFullYear()} Path of Raga. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <p className="text-xs text-ivory/40">

@@ -16,12 +16,12 @@ export function EnrollmentCTA() {
           </h2>
           <p className="mt-4 text-lg text-maroon-dark/70 max-w-xl mx-auto">
             Whether you are picking up the sitar for the first time or deepening
-            years of practice, Kalpanik has a place for you.
+            years of practice, Path of Raga has a place for you.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/enroll"
+              href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-saffron px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
               aria-label="Enroll now"
             >

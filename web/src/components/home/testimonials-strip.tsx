@@ -14,7 +14,7 @@ export function TestimonialsStrip() {
     <SectionContainer bg="ivory" withDivider id="testimonials">
       <SectionHeader
         title="What Our Students Say"
-        subtitle="Voices from the Kalpanik community"
+        subtitle="Voices from the Path of Raga community"
       />
 
       {/* Mobile: horizontal scroll, Desktop: 3-column grid */}

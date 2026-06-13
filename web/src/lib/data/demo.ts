@@ -1,17 +1,17 @@
-// Demo data for Kalpanik Music School - used when Supabase is not configured
+// Demo data for Path of Raga Music School - used when Supabase is not configured
 
 export const SCHOOL = {
-  name: "Kalpanik",
+  name: "Path of Raga",
   tagline: "Sitar & Sarod \u00b7 Bay Area \u00b7 Fremont",
   description:
     "A Bay Area Indian classical music school based in Fremont, California, offering instruction in Sitar and Sarod rooted in the guru-shishya tradition.",
   address: "Fremont, CA",
   phone: "(510) 555-0123",
-  email: "info@kalpanik.com",
+  email: "info@pathofraga.com",
   social: {
-    youtube: "https://youtube.com/@kalpanik",
-    instagram: "https://instagram.com/kalpanik",
-    facebook: "https://facebook.com/kalpanik",
+    youtube: "https://youtube.com/@pathofraga",
+    instagram: "https://instagram.com/pathofraga",
+    facebook: "https://facebook.com/pathofraga",
   },
 } as const;
 
@@ -21,7 +21,7 @@ export const TEACHER = {
   bio: [
     "With over three decades of dedication to the sitar and the rich Hindustani classical tradition, our Guruji brings the depth of the guru-shishya parampara to the Bay Area. Trained under the legendary masters of the Maihar gharana, his journey spans intimate gurukul sessions in India to concert stages across the world.",
     "His approach blends the rigor of traditional talim with modern pedagogical insight, ensuring each student \u2014 whether a complete beginner or an advancing performer \u2014 receives personalized guidance rooted in centuries of musical wisdom.",
-    "Beyond performance, Guruji is committed to preserving and transmitting the living heritage of Indian classical music. Every lesson at Kalpanik is a link in an unbroken chain of knowledge that stretches back through generations of master musicians.",
+    "Beyond performance, Guruji is committed to preserving and transmitting the living heritage of Indian classical music. Every lesson at Path of Raga is a link in an unbroken chain of knowledge that stretches back through generations of master musicians.",
   ],
   credentials: [
     { label: "Years Teaching", value: "30+" },
@@ -35,7 +35,7 @@ export const TEACHER = {
     "Ustad Allauddin Khan",
     "Pandit Nikhil Banerjee",
     "Pandit Partho Chatterjee",
-    "Guruji (Kalpanik)",
+    "Guruji (Path of Raga)",
   ],
 };
 
@@ -58,7 +58,7 @@ export const DEMO_TESTIMONIALS = [
     city: "Fremont",
     years: 3,
     quote:
-      "Learning sitar at Kalpanik has been transformative. Guruji's patience and deep knowledge of ragas opened a world I never knew existed. Every lesson feels like a meditation.",
+      "Learning sitar at Path of Raga has been transformative. Guruji's patience and deep knowledge of ragas opened a world I never knew existed. Every lesson feels like a meditation.",
     rating: 5,
   },
   {
@@ -78,7 +78,7 @@ export const DEMO_TESTIMONIALS = [
     city: "Palo Alto",
     years: 5,
     quote:
-      "Five years in, and I\u2019m still discovering new depths. The emphasis on composition and performance preparation sets Kalpanik apart from any other school I\u2019ve seen.",
+      "Five years in, and I\u2019m still discovering new depths. The emphasis on composition and performance preparation sets Path of Raga apart from any other school I\u2019ve seen.",
     rating: 5,
   },
   {
@@ -128,7 +128,7 @@ export const DEMO_TESTIMONIALS = [
     city: "Milpitas",
     years: 1,
     quote:
-      "I grew up listening to sitar music but never imagined I\u2019d play it myself. Kalpanik made that dream real. The trial lesson convinced me on day one.",
+      "I grew up listening to sitar music but never imagined I\u2019d play it myself. Path of Raga made that dream real. The trial lesson convinced me on day one.",
     rating: 5,
   },
 ];
@@ -359,12 +359,12 @@ export const DEMO_CONCERTS = [
   },
   {
     id: "c2",
-    title: "Spring Recital \u2014 Kalpanik Students Perform",
+    title: "Spring Recital \u2014 Path of Raga Students Perform",
     date: "2026-05-10",
     time: "3:00 PM",
     venue: "Niles Discovery Church",
     address: "36600 Niles Blvd, Fremont, CA 94536",
-    performer: "Kalpanik Students",
+    performer: "Path of Raga Students",
     instrument: "Sitar & Sarod" as const,
     description: "Annual spring recital showcasing student progress across all levels. Beginner to advanced performances followed by a group jugalbandi.",
     ticketPrice: 0,
@@ -390,7 +390,7 @@ export const DEMO_CONCERTS = [
     title: "Guru Purnima Celebration",
     date: "2026-07-11",
     time: "5:00 PM",
-    venue: "Kalpanik Studio, Fremont",
+    venue: "Path of Raga Studio, Fremont",
     address: "Fremont, CA",
     performer: "Guruji & Students",
     instrument: "Sitar & Sarod" as const,

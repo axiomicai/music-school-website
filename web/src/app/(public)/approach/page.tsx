@@ -146,7 +146,7 @@ export default function ApproachPage() {
         <FadeIn>
           <div className="max-w-3xl mx-auto space-y-6 text-base md:text-lg leading-relaxed text-maroon-dark/80 text-center">
             <p>
-              At Kalpanik, we follow the <strong>guru-shishya parampara</strong>{" "}
+              At Path of Raga, we follow the <strong>guru-shishya parampara</strong>{" "}
               &mdash; the ancient tradition of direct transmission from teacher
               to student. This is not a standardized curriculum delivered in a
               classroom; it is a living, adaptive relationship in which the guru
@@ -307,7 +307,7 @@ export default function ApproachPage() {
               power of raga.
             </p>
             <Link
-              href="/enroll"
+              href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-saffron px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
             >
               Begin Your Journey

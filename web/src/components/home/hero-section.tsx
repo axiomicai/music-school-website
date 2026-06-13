@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { SCHOOL } from "@/lib/data/demo";
 
@@ -10,17 +11,11 @@ export function HeroSection() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       aria-label="Hero"
     >
-      {/* Parallax background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url('/images/hero-bg.svg')" }}
-      />
+      {/* Warm gradient ground */}
+      <div className="absolute inset-0 bg-gradient-to-br from-maroon-dark via-maroon to-teal-dark" />
 
-      {/* Dark overlay for text contrast */}
-      <div className="absolute inset-0 bg-maroon-dark/70" />
-
-      {/* Jali lattice overlay */}
-      <div className="absolute inset-0 jali-overlay opacity-15" />
+      {/* Alpona lattice overlay (full bleed) */}
+      <div className="absolute inset-0 alpona-overlay opacity-[0.12]" />
 
       {/* Tanpura string lines */}
       <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none overflow-hidden">
@@ -44,12 +39,28 @@ export function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 sm:px-6">
+      <div className="relative z-10 flex flex-col items-center text-center px-4 sm:px-6">
+        {/* Logo mark — distinct, above the wordmark */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+        >
+          <Image
+            src="/images/logo-mark-light.png"
+            alt="Path of Raga emblem"
+            width={320}
+            height={244}
+            priority
+            className="mb-6 w-56 sm:w-64 md:w-72 object-contain drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
+          />
+        </motion.div>
+
         <motion.h1
           className="font-[family-name:var(--font-display)] text-6xl sm:text-7xl md:text-[72px] font-bold text-saffron tracking-tight"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
         >
           {SCHOOL.name}
         </motion.h1>
@@ -70,7 +81,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
         >
           <Link
-            href="/enroll"
+            href="/contact"
             className="inline-flex items-center justify-center rounded-md bg-saffron px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
             aria-label="Begin your journey - enroll now"
           >
@@ -84,7 +95,7 @@ export function HeroSection() {
             Watch &amp; Listen
           </Link>
           <Link
-            href="/concerts"
+            href="/events"
             className="inline-flex items-center justify-center rounded-md border-2 border-ivory/30 px-8 py-3 text-base font-semibold text-ivory/90 transition-colors hover:bg-ivory/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
             aria-label="View upcoming concerts"
           >
