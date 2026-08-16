@@ -128,9 +128,10 @@ export function ScheduleClient() {
       <SectionContainer bg="maroon">
         <FadeIn>
           <div className="text-center">
-            <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-saffron mb-4">
+            {/* h2, not h1: this is now a section of /lessons, which owns the h1. */}
+            <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl lg:text-5xl font-bold text-saffron mb-4">
               Class Schedule
-            </h1>
+            </h2>
             <p className="text-lg text-ivory/80 max-w-2xl mx-auto">
               Weekly lessons in Sitar and Sarod, both in-person in Fremont and online.
               Find the slot that fits your journey.

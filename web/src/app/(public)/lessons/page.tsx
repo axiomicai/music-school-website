@@ -1,6 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { JOURNEY_STAGES, CURRICULUM_LEVELS } from "@/lib/data/demo";
+import { BookOpen, Clock, HeartHandshake } from "lucide-react";
+import {
+  JOURNEY_STAGES,
+  CURRICULUM_LEVELS,
+  GLOSSARY_TERMS,
+} from "@/lib/data/demo";
 import {
   SectionContainer,
   SectionHeader,
@@ -10,11 +15,17 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/shared/motion-wrapper";
+import { getFees } from "@/lib/queries/fees";
 import { CurriculumAccordions } from "./curriculum-accordions";
+import { ScheduleClient } from "./schedule-client";
 
 export const metadata: Metadata = {
-  title: "Our Approach",
+  title: "Lessons",
+  description:
+    "Lesson formats, class schedule, syllabus, glossary, and fees at Path of Raga.",
 };
+
+export const revalidate = 60;
 
 /* ---------- practice methodology data ---------- */
 const PRACTICE_METHODS = [
@@ -127,17 +138,40 @@ function JourneyMap() {
 }
 
 /* ---------- page ---------- */
-export default function ApproachPage() {
+export default async function LessonsPage() {
+  const fees = await getFees();
+  const feeTiers = [
+    { label: "One-Hour Lesson", price: fees.hourlyRate, note: "Full session" },
+    { label: "Half-Hour Lesson", price: fees.halfHourlyRate, note: "Shorter session" },
+  ];
+
   return (
-    <main>
+    <>
       {/* Hero banner */}
       <div className="relative h-56 md:h-72 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/approach-bg.svg')" }} />
         <div className="absolute inset-0 bg-maroon-dark/40" />
-        <div className="relative h-full flex items-center justify-center">
+        <div className="relative h-full flex flex-col items-center justify-center gap-4">
           <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-ivory text-center drop-shadow-lg">
-            Our Approach
+            Lessons
           </h1>
+          {/* Jump links — this page absorbed four former tabs, so give people a way down. */}
+          <nav aria-label="Lessons sections" className="flex flex-wrap justify-center gap-2 px-4">
+            {[
+              { href: "#schedule", label: "Schedule" },
+              { href: "#syllabus", label: "Syllabus" },
+              { href: "#glossary", label: "Glossary" },
+              { href: "#fees", label: "Fees" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="rounded-full border border-gold/50 bg-maroon-dark/40 px-4 py-1.5 text-sm font-medium text-ivory/90 transition-colors hover:bg-saffron/80 hover:text-white"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
 
@@ -177,11 +211,11 @@ export default function ApproachPage() {
         </FadeIn>
       </SectionContainer>
 
-      {/* Curriculum Breakdown */}
-      <SectionContainer bg="parchment" withDivider>
+      {/* Curriculum Breakdown — the syllabus */}
+      <SectionContainer bg="parchment" withDivider id="syllabus">
         <FadeIn>
           <SectionHeader
-            title="Curriculum"
+            title="Syllabus"
             subtitle="Structured progression through the depths of Hindustani classical music"
           />
         </FadeIn>
@@ -294,6 +328,106 @@ export default function ApproachPage() {
         </FadeIn>
       </SectionContainer>
 
+      {/* Class schedule (absorbed from the retired /schedule tab) */}
+      <div id="schedule" className="scroll-mt-16">
+        <ScheduleClient />
+      </div>
+
+      {/* Glossary — awaiting the school's own definitions */}
+      <SectionContainer bg="ivory" withDivider id="glossary">
+        <FadeIn>
+          <SectionHeader
+            title="Glossary"
+            subtitle="Key terms from the Hindustani classical tradition"
+          />
+        </FadeIn>
+        {GLOSSARY_TERMS.length === 0 ? (
+          <FadeIn>
+            <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-gold/25 bg-white/70 px-8 py-14 text-center">
+              <BookOpen className="mb-4 h-10 w-10 text-gold/60" />
+              <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-maroon">
+                Glossary coming soon
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-maroon-dark/60">
+                We&rsquo;re compiling definitions for the terms you&rsquo;ll meet
+                in lessons &mdash; shruti, swara, taal, gharana and more &mdash;
+                written by our teachers rather than borrowed.
+              </p>
+            </div>
+          </FadeIn>
+        ) : (
+          <StaggerContainer className="mx-auto grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-2">
+            {GLOSSARY_TERMS.map((entry) => (
+              <StaggerItem key={entry.term}>
+                <div className="h-full rounded-xl border border-gold/20 bg-white p-5">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-maroon">
+                    {entry.term}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-maroon-dark/70">
+                    {entry.definition}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        )}
+      </SectionContainer>
+
+      {/* Fees (absorbed from the retired /fees tab) */}
+      <SectionContainer bg="parchment" withDivider id="fees">
+        <FadeIn>
+          <SectionHeader
+            title="Fees &amp; Financial Aid"
+            subtitle="Honest, simple pricing for one-on-one instruction in Sitar and Sarod"
+          />
+        </FadeIn>
+
+        <FadeIn>
+          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
+            {feeTiers.map((t) => (
+              <div
+                key={t.label}
+                className="relative overflow-hidden rounded-2xl border border-gold/30 bg-white p-8 text-center shadow-sm"
+              >
+                <div className="absolute inset-0 alpona-overlay-ink opacity-[0.07]" />
+                <div className="relative">
+                  <Clock className="mx-auto mb-3 h-7 w-7 text-saffron/70" />
+                  <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-maroon">
+                    {t.label}
+                  </h3>
+                  <p className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold text-maroon-dark">
+                    ${t.price}
+                  </p>
+                  <p className="mt-1 text-sm text-maroon-dark/50">{t.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </FadeIn>
+
+        {fees.policyText && (
+          <FadeIn>
+            <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-teal/20 bg-teal/5 p-8">
+              <div className="mb-3 flex items-center gap-3">
+                <HeartHandshake className="h-6 w-6 text-teal" />
+                <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-teal-dark">
+                  Financial Aid &amp; Work-Trade
+                </h3>
+              </div>
+              <p className="whitespace-pre-line leading-relaxed text-maroon-dark/75">
+                {fees.policyText}
+              </p>
+              <Link
+                href="/contact"
+                className="mt-5 inline-flex items-center justify-center rounded-lg bg-teal px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-teal-dark"
+              >
+                Reach Out
+              </Link>
+            </div>
+          </FadeIn>
+        )}
+      </SectionContainer>
+
       {/* CTA */}
       <SectionContainer bg="maroon">
         <FadeIn>
@@ -315,6 +449,6 @@ export default function ApproachPage() {
           </div>
         </FadeIn>
       </SectionContainer>
-    </main>
+    </>
   );
 }

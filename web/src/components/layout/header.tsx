@@ -7,14 +7,11 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/vision", label: "Vision" },
-  { href: "/teacher", label: "Teacher" },
-  { href: "/approach", label: "Approach" },
-  { href: "/schedule", label: "Schedule" },
-  { href: "/events", label: "Events" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/videos", label: "Videos" },
-  { href: "/fees", label: "Fees" },
+  { href: "/teachers", label: "Teachers" },
+  { href: "/students", label: "Students" },
+  { href: "/lessons", label: "Lessons" },
+  { href: "/instruments", label: "Instruments" },
+  { href: "/calendar", label: "Calendar" },
   { href: "/contact", label: "Contact" },
 ];
 

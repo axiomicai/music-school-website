@@ -6,6 +6,7 @@ export const photoCreateSchema = z.object({
   storagePath: z.string().min(1),
   altText: z.string().min(1, "Alt text is required").max(300),
   caption: z.string().max(500).optional().nullable(),
+  category: z.enum(["Student", "Event", "General"]).default("General"),
   sortOrder: z.number().int().optional(),
 });
 export type PhotoCreateInput = z.infer<typeof photoCreateSchema>;

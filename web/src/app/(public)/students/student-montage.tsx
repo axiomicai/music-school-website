@@ -8,7 +8,23 @@ import { StaggerContainer, StaggerItem } from "@/components/shared/motion-wrappe
 import { Lightbox } from "@/components/shared/lightbox";
 import type { PhotoView } from "@/lib/types";
 
-export function GalleryClient({ photos }: { photos: PhotoView[] }) {
+/**
+ * Masonry photo montage with a lightbox. Headings are props so the same grid
+ * serves the student montage and any future photo section.
+ */
+export function StudentMontage({
+  photos,
+  title = "Student Gallery",
+  subtitle = "Our students at lessons, recitals, and concerts",
+  emptyLabel = "Student photos coming soon.",
+  id,
+}: {
+  photos: PhotoView[];
+  title?: string;
+  subtitle?: string;
+  emptyLabel?: string;
+  id?: string;
+}) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const lightboxData = photos.map((img) => ({
@@ -19,16 +35,13 @@ export function GalleryClient({ photos }: { photos: PhotoView[] }) {
 
   return (
     <>
-      <SectionContainer bg="parchment">
-        <SectionHeader
-          title="Photo Gallery"
-          subtitle="Moments captured from lessons, concerts, and the world of Indian classical music"
-        />
+      <SectionContainer bg="parchment" id={id}>
+        <SectionHeader title={title} subtitle={subtitle} />
 
         {photos.length === 0 ? (
           <div className="flex flex-col items-center py-16 text-maroon-dark/40">
             <ImageIcon className="mb-3 h-10 w-10" />
-            <p>Photos coming soon.</p>
+            <p>{emptyLabel}</p>
           </div>
         ) : (
           <StaggerContainer className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">

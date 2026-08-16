@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Musicians performing together on a lamp-lit stage">
+  <defs>
+    <linearGradient id="se-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F2D2D"/>
+      <stop offset="55%" stop-color="#3D1111"/>
+      <stop offset="100%" stop-color="#1A0808"/>
+    </linearGradient>
+    <radialGradient id="se-spot" cx="50%" cy="18%" r="62%">
+      <stop offset="0%" stop-color="#E8853A" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#D4600A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D4600A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="se-lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDF6E3" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#C9A84C" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="se-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C1A1A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1A0808" stop-opacity="1"/>
+    </linearGradient>
+
+    <g id="se-sitarist">
+      <ellipse cx="100" cy="206" rx="74" ry="17"/>
+      <path d="M100 206 C 68 206 60 160 71 129 C 78 110 92 102 100 102 C 108 102 122 110 129 129 C 140 160 132 206 100 206 Z"/>
+      <circle cx="100" cy="84" r="22"/>
+      <ellipse cx="152" cy="189" rx="35" ry="30"/>
+      <g transform="rotate(-35 152 186)">
+        <rect x="152" y="180" width="168" height="12" rx="6"/>
+        <circle cx="326" cy="186" r="15"/>
+      </g>
+    </g>
+
+    <g id="se-tabla">
+      <ellipse cx="100" cy="206" rx="70" ry="16"/>
+      <path d="M100 206 C 72 206 64 164 74 136 C 81 118 93 110 100 110 C 107 110 119 118 126 136 C 136 164 128 206 100 206 Z"/>
+      <circle cx="100" cy="92" r="21"/>
+      <ellipse cx="44" cy="196" rx="28" ry="24"/>
+      <ellipse cx="158" cy="199" rx="24" ry="21"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#se-bg)"/>
+  <rect width="1600" height="900" fill="url(#se-spot)"/>
+
+  <!-- hanging lamps -->
+  <g>
+    <line x1="300" y1="0" x2="300" y2="150" stroke="#C9A84C" stroke-opacity="0.28" stroke-width="2"/>
+    <line x1="800" y1="0" x2="800" y2="110" stroke="#C9A84C" stroke-opacity="0.28" stroke-width="2"/>
+    <line x1="1300" y1="0" x2="1300" y2="165" stroke="#C9A84C" stroke-opacity="0.28" stroke-width="2"/>
+    <circle cx="300" cy="150" r="60" fill="url(#se-lamp)"/>
+    <circle cx="800" cy="110" r="78" fill="url(#se-lamp)"/>
+    <circle cx="1300" cy="165" r="54" fill="url(#se-lamp)"/>
+    <circle cx="300" cy="150" r="9" fill="#FDF6E3" fill-opacity="0.9"/>
+    <circle cx="800" cy="110" r="11" fill="#FDF6E3" fill-opacity="0.95"/>
+    <circle cx="1300" cy="165" r="8" fill="#FDF6E3" fill-opacity="0.9"/>
+  </g>
+
+  <!-- stage platform -->
+  <path d="M170 640 L1430 640 L1520 900 L80 900 Z" fill="url(#se-floor)"/>
+  <path d="M170 640 L1430 640 L1436 654 L164 654 Z" fill="#C9A84C" fill-opacity="0.35"/>
+
+  <!-- performers -->
+  <g fill="#200A0A" fill-opacity="0.96">
+    <use href="#se-sitarist" transform="translate(500 415) scale(1.02)"/>
+    <use href="#se-tabla" transform="translate(830 440) scale(0.9)"/>
+    <use href="#se-sitarist" transform="translate(1010 425) scale(0.96)"/>
+  </g>
+
+  <!-- foreground audience heads -->
+  <g fill="#0B0404" fill-opacity="0.85">
+    <ellipse cx="180" cy="900" rx="90" ry="66"/>
+    <ellipse cx="420" cy="912" rx="82" ry="58"/>
+    <ellipse cx="700" cy="920" rx="88" ry="60"/>
+    <ellipse cx="980" cy="912" rx="82" ry="58"/>
+    <ellipse cx="1260" cy="904" rx="92" ry="64"/>
+    <ellipse cx="1500" cy="916" rx="86" ry="60"/>
+  </g>
+
+  <rect width="1600" height="900" fill="#3D1111" fill-opacity="0.12"/>
+</svg>

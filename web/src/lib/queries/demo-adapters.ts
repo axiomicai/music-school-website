@@ -23,6 +23,7 @@ export function demoPhotos(): PhotoView[] {
     storagePath: "",
     altText: g.caption,
     caption: g.caption,
+    category: g.photoCategory,
     sortOrder: i,
     createdAt: DEMO_EPOCH,
   }));

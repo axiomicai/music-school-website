@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { UploadCloud, Trash2, Loader2, ImageIcon } from "lucide-react";
 import { usePhotos, useUploadPhoto, useDeletePhoto } from "@/lib/hooks/use-photos";
 import { AdminHeader } from "@/components/admin/admin-header";
+import type { PhotoCategory } from "@/lib/types";
 
 export default function AdminPhotosPage() {
   const { data: photos, isLoading } = usePhotos();
@@ -16,6 +17,7 @@ export default function AdminPhotosPage() {
   const [preview, setPreview] = useState<string | null>(null);
   const [altText, setAltText] = useState("");
   const [caption, setCaption] = useState("");
+  const [category, setCategory] = useState<PhotoCategory>("Student");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,7 +47,12 @@ export default function AdminPhotosPage() {
       return;
     }
     try {
-      await upload.mutateAsync({ file, altText: altText.trim(), caption: caption.trim() });
+      await upload.mutateAsync({
+        file,
+        altText: altText.trim(),
+        caption: caption.trim(),
+        category,
+      });
       reset();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
@@ -127,6 +134,24 @@ export default function AdminPhotosPage() {
                 onChange={(e) => setCaption(e.target.value)}
                 className="w-full rounded-lg border border-maroon-dark/20 px-3 py-2 text-sm focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron"
               />
+            </div>
+            <div>
+              <label
+                htmlFor="photo-category"
+                className="mb-1 block text-xs font-medium text-maroon-dark/70"
+              >
+                Where should this photo appear?
+              </label>
+              <select
+                id="photo-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as PhotoCategory)}
+                className="w-full rounded-lg border border-maroon-dark/20 bg-white px-3 py-2 text-sm focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron"
+              >
+                <option value="Student">Student gallery</option>
+                <option value="Event">Homepage carousel &amp; events</option>
+                <option value="General">Don&rsquo;t show yet</option>
+              </select>
             </div>
             <div className="flex items-center gap-3">
               <button

@@ -33,6 +33,7 @@ export async function POST(request: Request) {
       storage_path: parsed.data.storagePath,
       alt_text: parsed.data.altText,
       caption: parsed.data.caption ?? null,
+      category: parsed.data.category,
       sort_order: parsed.data.sortOrder ?? 0,
     })
     .select()
@@ -40,6 +41,8 @@ export async function POST(request: Request) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-  revalidatePath("/gallery");
+  // Photos feed the student montage and the homepage hero carousel.
+  revalidatePath("/students");
+  revalidatePath("/");
   return NextResponse.json(data, { status: 201 });
 }

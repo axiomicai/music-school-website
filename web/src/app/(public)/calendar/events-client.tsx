@@ -49,18 +49,39 @@ export function EventsClient({
 
   return (
     <>
+      {/* Page header — always rendered, so the page keeps its h1 even when
+          there is nothing upcoming. */}
+      {!nextEvent && (
+        <section className="relative bg-gradient-to-br from-maroon-dark to-teal-dark py-16 md:py-24 overflow-hidden">
+          <div className="absolute inset-0 alpona-overlay opacity-15" />
+          <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 text-center">
+            <FadeIn>
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-ivory mb-3">
+                Calendar
+              </h1>
+              <p className="text-gold text-lg tracking-wide">
+                Recitals, concerts, and community gatherings.
+              </p>
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
       {/* Hero — Next Event */}
       {nextEvent && (
         <section className="relative bg-gradient-to-br from-maroon-dark to-teal-dark py-16 md:py-24 overflow-hidden">
           <div className="absolute inset-0 alpona-overlay opacity-15" />
           <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
             <FadeIn>
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-ivory mb-6">
+                Calendar
+              </h1>
               <p className="text-gold text-sm font-semibold uppercase tracking-widest mb-3">
                 Next Event
               </p>
-              <h1 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl lg:text-5xl font-bold text-ivory mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl lg:text-5xl font-bold text-ivory mb-6">
                 {nextEvent.title}
-              </h1>
+              </h2>
               <div className="flex flex-wrap gap-4 md:gap-6 text-ivory/80 text-sm md:text-base mb-8">
                 <span className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-saffron" />

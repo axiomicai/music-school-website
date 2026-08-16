@@ -4,15 +4,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { SCHOOL } from "@/lib/data/demo";
+import { HeroCarousel, type CarouselSlide } from "./hero-carousel";
 
-export function HeroSection() {
+export function HeroSection({ slides }: { slides?: CarouselSlide[] }) {
   return (
     <section
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       aria-label="Hero"
     >
-      {/* Warm gradient ground */}
-      <div className="absolute inset-0 bg-gradient-to-br from-maroon-dark via-maroon to-teal-dark" />
+      {/* Animated carousel of event and student-performance imagery */}
+      <HeroCarousel slides={slides} />
+
+      {/* Scrim — keeps the saffron wordmark legible over any photograph.
+          Without this, contrast depends entirely on whatever the admin uploads. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-maroon-dark/80 via-maroon-dark/60 to-maroon-dark/85" />
 
       {/* Alpona lattice overlay (full bleed) */}
       <div className="absolute inset-0 alpona-overlay opacity-[0.12]" />
@@ -88,14 +93,14 @@ export function HeroSection() {
             Begin Your Journey
           </Link>
           <Link
-            href="/videos"
+            href="/teachers#videos"
             className="inline-flex items-center justify-center rounded-md border-2 border-gold px-8 py-3 text-base font-semibold text-gold transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             aria-label="Watch and listen to performances"
           >
             Watch &amp; Listen
           </Link>
           <Link
-            href="/events"
+            href="/calendar"
             className="inline-flex items-center justify-center rounded-md border-2 border-ivory/30 px-8 py-3 text-base font-semibold text-ivory/90 transition-colors hover:bg-ivory/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
             aria-label="View upcoming concerts"
           >

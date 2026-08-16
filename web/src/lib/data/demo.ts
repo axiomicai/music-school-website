@@ -15,9 +15,35 @@ export const SCHOOL = {
   },
 } as const;
 
-export const TEACHER = {
+/**
+ * The lineage is a property of the school, not of one teacher — both teachers
+ * and the /teachers page render it from here.
+ */
+export const LINEAGE = [
+  "Ustad Allauddin Khan",
+  "Pandit Nikhil Banerjee",
+  "Pandit Partho Chatterjee",
+  "Guruji (Path of Raga)",
+];
+
+export interface TeacherProfile {
+  slug: string;
+  name: string;
+  title: string;
+  instrument: "Sitar" | "Sarod" | "Sitar & Sarod";
+  bio: string[];
+  credentials: { label: string; value: string }[];
+  lineage: string[];
+  /** True while awaiting real details from the school — renders a notice. */
+  isPlaceholder?: boolean;
+}
+
+export const TEACHERS: TeacherProfile[] = [
+  {
+  slug: "guruji",
   name: "Guruji",
   title: "Founder & Head Instructor",
+  instrument: "Sitar & Sarod",
   bio: [
     "With over three decades of dedication to the sitar and the rich Hindustani classical tradition, our Guruji brings the depth of the guru-shishya parampara to the Bay Area. Trained under the legendary masters of the Maihar gharana, his journey spans intimate gurukul sessions in India to concert stages across the world.",
     "His approach blends the rigor of traditional talim with modern pedagogical insight, ensuring each student \u2014 whether a complete beginner or an advancing performer \u2014 receives personalized guidance rooted in centuries of musical wisdom.",
@@ -31,13 +57,25 @@ export const TEACHER = {
     { label: "Students Taught", value: "200+" },
     { label: "Countries", value: "12" },
   ],
-  lineage: [
-    "Ustad Allauddin Khan",
-    "Pandit Nikhil Banerjee",
-    "Pandit Partho Chatterjee",
-    "Guruji (Path of Raga)",
-  ],
-};
+  lineage: LINEAGE,
+  },
+  {
+    slug: "teacher-two",
+    name: "Second Teacher",
+    title: "Instructor",
+    instrument: "Sarod",
+    // PLACEHOLDER — awaiting real details from the school.
+    bio: [
+      "This profile is a placeholder. Biography, training, and lineage details for our second instructor will be published here shortly.",
+    ],
+    credentials: [],
+    lineage: LINEAGE,
+    isPlaceholder: true,
+  },
+];
+
+/** The lead teacher — used by the homepage feature strip. */
+export const TEACHER = TEACHERS[0];
 
 export const DEMO_STUDENTS = [
   { initial: "A", instrument: "Sitar", level: "Intermediate", city: "Fremont", years: 3 },
@@ -444,11 +482,68 @@ export const COMMUNITY_STATS = {
   activeStudents: 45,
 };
 
+// `photoCategory` maps onto PhotoCategory in lib/types.ts and decides where an
+// image surfaces: Student -> /students montage, Event -> hero carousel.
 export const GALLERY_IMAGES = [
-  { id: "g1", caption: "Sitar resting against jali lattice wall", category: "Instruments" as const, isAiGenerated: true, src: "/images/hero-bg.svg" },
-  { id: "g2", caption: "Morning raga session", category: "Teaching" as const, isAiGenerated: true, src: "/images/teacher-bg.svg" },
-  { id: "g3", caption: "Annual concert at Fremont community hall", category: "Performance" as const, isAiGenerated: true, src: "/images/gallery-performance.svg" },
-  { id: "g4", caption: "Sarod close-up with morning light", category: "Instruments" as const, isAiGenerated: true, src: "/images/gallery-sarod.svg" },
-  { id: "g5", caption: "Hand-written swar notation", category: "Teaching" as const, isAiGenerated: true, src: "/images/approach-bg.svg" },
-  { id: "g6", caption: "Tanpura in California light", category: "Events" as const, isAiGenerated: true, src: "/images/cta-bg.svg" },
+  { id: "g1", caption: "Sitar resting against jali lattice wall", category: "Instruments" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/hero-bg.svg" },
+  { id: "g2", caption: "Morning raga session", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/teacher-bg.svg" },
+  { id: "g3", caption: "Annual concert at Fremont community hall", category: "Performance" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/gallery-performance.svg" },
+  { id: "g4", caption: "Sarod close-up with morning light", category: "Instruments" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/gallery-sarod.svg" },
+  { id: "g5", caption: "Hand-written swar notation", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/approach-bg.svg" },
+  { id: "g6", caption: "Tanpura in California light", category: "Events" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/cta-bg.svg" },
+  { id: "g7", caption: "Student recital, spring showcase", category: "Performance" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/carousel/student-recital.svg" },
+  { id: "g8", caption: "Ensemble on stage under the lamps", category: "Performance" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/carousel/stage-ensemble.svg" },
+  { id: "g9", caption: "Evening concert, full hall", category: "Events" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/carousel/concert-hall.svg" },
+  { id: "g10", caption: "Practice circle before the performance", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/carousel/practice-circle.svg" },
 ];
+
+/**
+ * Fallback slides for the homepage hero carousel, used until an admin uploads
+ * photos tagged `Event`. Illustrations, not photographs — see /images/carousel.
+ */
+export const CAROUSEL_SLIDES = [
+  { id: "c1", src: "/images/carousel/stage-ensemble.svg", alt: "Musicians performing together on a lamp-lit stage" },
+  { id: "c2", src: "/images/carousel/student-recital.svg", alt: "A student performing at a recital" },
+  { id: "c3", src: "/images/carousel/concert-hall.svg", alt: "An evening concert before a full hall" },
+  { id: "c4", src: "/images/carousel/practice-circle.svg", alt: "Students practising together in a circle" },
+];
+
+/**
+ * Glossary of Hindustani classical terms. Intentionally empty — the school
+ * will supply authoritative definitions; the page renders its empty state.
+ */
+export const GLOSSARY_TERMS: { term: string; definition: string; letter: string }[] = [];
+
+/**
+ * Instrument reference. Descriptions and histories are awaiting the school's
+ * own copy rather than invented text; the page renders empty states.
+ */
+export const INSTRUMENTS = [
+  {
+    slug: "sitar",
+    name: "Sitar",
+    tagline: "The long-necked lute of Hindustani classical music",
+    image: "/images/hero-bg.svg",
+    description: "",
+    history: "",
+  },
+  {
+    slug: "sarod",
+    name: "Sarod",
+    tagline: "Fretless, resonant, and deeply vocal in character",
+    image: "/images/gallery-sarod.svg",
+    description: "",
+    history: "",
+  },
+];
+
+/** Mission statement — lifted onto the homepage from the retired /vision tab. */
+export const MISSION = {
+  heading: "Our Mission",
+  statement:
+    "To carry the guru-shishya parampara forward in the Bay Area — teaching sitar and sarod not as a syllabus to be completed, but as a living tradition to be inhabited.",
+  body: [
+    "Path of Raga exists to give serious students a genuine path into Hindustani classical music. We teach in the traditional manner — one student, one teacher, listening before playing — while meeting people where they are: beginners, returning players, and performers alike.",
+    "Every lesson is a link in an unbroken chain that reaches back through generations of master musicians. Our commitment is to pass that chain on intact.",
+  ],
+};
