@@ -15,6 +15,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/shared/motion-wrapper";
+import { PageBanner } from "@/components/shared/page-banner";
 import { getFees } from "@/lib/queries/fees";
 import { CurriculumAccordions } from "./curriculum-accordions";
 import { ScheduleClient } from "./schedule-client";
@@ -147,33 +148,33 @@ export default async function LessonsPage() {
 
   return (
     <>
-      {/* Hero banner */}
-      <div className="relative h-56 md:h-72 overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/approach-bg.svg')" }} />
-        <div className="absolute inset-0 bg-maroon-dark/40" />
-        <div className="relative h-full flex flex-col items-center justify-center gap-4">
-          <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-ivory text-center drop-shadow-lg">
-            Lessons
-          </h1>
-          {/* Jump links — this page absorbed four former tabs, so give people a way down. */}
-          <nav aria-label="Lessons sections" className="flex flex-wrap justify-center gap-2 px-4">
-            {[
-              { href: "#schedule", label: "Schedule" },
-              { href: "#syllabus", label: "Syllabus" },
-              { href: "#glossary", label: "Glossary" },
-              { href: "#fees", label: "Fees" },
-            ].map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="rounded-full border border-gold/50 bg-maroon-dark/40 px-4 py-1.5 text-sm font-medium text-ivory/90 transition-colors hover:bg-saffron/80 hover:text-white"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
+      <PageBanner
+        image="lessons"
+        eyebrow="How the teaching works"
+        title="Lessons"
+        subtitle="Formats, schedule, syllabus, glossary and fees — everything about studying here, in one place."
+      />
+
+      {/* Jump links — this page absorbed four former tabs, so give people a way
+          down. Moved out of the banner onto its own rail under it. */}
+      <nav aria-label="Lessons sections" className="border-b border-ink/10 bg-cream">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-1 gap-y-1 px-5 py-3 sm:px-8 lg:px-10">
+          {[
+            { href: "#schedule", label: "Schedule" },
+            { href: "#syllabus", label: "Syllabus" },
+            { href: "#glossary", label: "Glossary" },
+            { href: "#fees", label: "Fees" },
+          ].map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="press rounded-sm px-3 py-2 text-sm font-medium text-ink-soft hover:bg-clay/10 hover:text-clay"
+            >
+              {l.label}
+            </a>
+          ))}
         </div>
-      </div>
+      </nav>
 
       {/* Intro */}
       <SectionContainer bg="parchment">

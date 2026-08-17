@@ -12,11 +12,17 @@ import { CAROUSEL_SLIDES } from "@/lib/data/demo";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  // Admin-uploaded event photos drive the hero; fall back to the illustrated
-  // scenes when none have been tagged `Event` yet.
-  const eventPhotos = await getPhotosByCategory("Event");
-  const slides = eventPhotos.length
-    ? eventPhotos.map((p) => ({
+  // The hero shows events AND the student montage, so it draws from both
+  // categories: `Event` photos appear here and on /calendar, `Student` photos
+  // here and in the /students grid. Falls back to the bundled slides when an
+  // admin has tagged nothing yet.
+  const [eventPhotos, studentPhotos] = await Promise.all([
+    getPhotosByCategory("Event"),
+    getPhotosByCategory("Student"),
+  ]);
+  const heroPhotos = [...eventPhotos, ...studentPhotos];
+  const slides = heroPhotos.length
+    ? heroPhotos.map((p) => ({
         id: p.id,
         src: p.publicUrl,
         alt: p.altText,

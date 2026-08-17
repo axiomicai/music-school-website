@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CAROUSEL_SLIDES } from "@/lib/data/demo";
+import { cn } from "@/lib/utils";
 
 export interface CarouselSlide {
   id: string;
@@ -31,6 +32,10 @@ export function HeroCarousel({
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
 
+  // Bumped on manual selection to restart the timer, so a slide you just chose
+  // gets a full interval instead of being advanced past a moment later.
+  const [cycleKey, setCycleKey] = useState(0);
+
   const reduce = reduceMotion === true;
   // A single slide (or reduced motion) needs no timer at all.
   const shouldCycle = !reduce && slides.length > 1;
@@ -42,7 +47,12 @@ export function HeroCarousel({
       SLIDE_MS
     );
     return () => clearInterval(id);
-  }, [shouldCycle, slides.length]);
+  }, [shouldCycle, slides.length, cycleKey]);
+
+  function selectSlide(i: number) {
+    setIndex(i);
+    setCycleKey((k) => k + 1);
+  }
 
   if (slides.length === 0) {
     return <div className="absolute inset-0 bg-gradient-to-br from-maroon-dark via-maroon to-teal-dark" />;
@@ -57,6 +67,7 @@ export function HeroCarousel({
   const slide = slides[activeIndex];
 
   return (
+    <>
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <AnimatePresence initial={false}>
         <motion.div
@@ -90,5 +101,31 @@ export function HeroCarousel({
         </motion.div>
       </AnimatePresence>
     </div>
+
+    {/* Slide indicators — without these the crossfade is easy to miss entirely,
+        and there is no way to reach a specific slide. Hidden when pinned. */}
+    {slides.length > 1 && !reduce && (
+      <div
+        className="absolute bottom-8 left-0 right-0 z-20 flex justify-center gap-2.5"
+        role="tablist"
+        aria-label="Hero image slides"
+      >
+        {slides.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={i === activeIndex}
+            aria-label={s.alt || `Slide ${i + 1}`}
+            onClick={() => selectSlide(i)}
+            className={cn(
+              "h-1 w-9 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
+              i === activeIndex ? "bg-gold" : "bg-ivory/30 hover:bg-ivory/50"
+            )}
+          />
+        ))}
+      </div>
+    )}
+    </>
   );
 }

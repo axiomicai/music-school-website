@@ -15,12 +15,16 @@ export function HeroSection({ slides }: { slides?: CarouselSlide[] }) {
       {/* Animated carousel of event and student-performance imagery */}
       <HeroCarousel slides={slides} />
 
-      {/* Scrim — keeps the saffron wordmark legible over any photograph.
-          Without this, contrast depends entirely on whatever the admin uploads. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-maroon-dark/80 via-maroon-dark/60 to-maroon-dark/85" />
+      {/* Scrim, two layers. The copy is left-aligned, so the weight sits on the
+          left and the photograph stays legible on the right — rather than an
+          even wash that buries the whole image (the first attempt did exactly
+          that at 80/60/85). */}
+      <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/90 via-maroon-dark/55 to-maroon-dark/20" />
+      <div className="absolute inset-0 bg-gradient-to-b from-maroon-dark/50 via-transparent to-maroon-dark/70" />
 
-      {/* Alpona lattice overlay (full bleed) */}
-      <div className="absolute inset-0 alpona-overlay opacity-[0.12]" />
+      {/* Alpona lattice overlay (full bleed) — lightened alongside the scrim so
+          the lattice reads as texture over a photo rather than a grey film. */}
+      <div className="absolute inset-0 alpona-overlay opacity-[0.07]" />
 
       {/* Tanpura string lines */}
       <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none overflow-hidden">
@@ -43,70 +47,89 @@ export function HeroSection({ slides }: { slides?: CarouselSlide[] }) {
         ))}
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center text-center px-4 sm:px-6">
-        {/* Logo mark — distinct, above the wordmark */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-        >
-          <Image
-            src="/images/logo-mark-light.png"
-            alt="Path of Raga emblem"
-            width={320}
-            height={244}
-            priority
-            className="mb-6 w-56 sm:w-64 md:w-72 object-contain drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
-          />
-        </motion.div>
+      {/* Content — left-aligned editorial block rather than a centred stack.
+          The emblem sits inline with the wordmark so the logo still leads. */}
+      <div className="relative z-10 w-full">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: "easeOut" }}
+            >
+              <Image
+                src="/images/logo-mark-light.png"
+                alt="Path of Raga emblem"
+                width={320}
+                height={244}
+                priority
+                className="mb-8 w-40 sm:w-48 md:w-56 object-contain drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
+              />
+            </motion.div>
 
-        <motion.h1
-          className="font-[family-name:var(--font-display)] text-6xl sm:text-7xl md:text-[72px] font-bold text-saffron tracking-tight"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-        >
-          {SCHOOL.name}
-        </motion.h1>
+            <motion.p
+              className="eyebrow text-gold mb-5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
+            >
+              Hindustani classical · est. in Fremont
+            </motion.p>
 
-        <motion.p
-          className="mt-4 font-[family-name:var(--font-body)] text-lg sm:text-xl text-gold tracking-wide"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-        >
-          {SCHOOL.tagline}
-        </motion.p>
+            <motion.h1
+              className="font-[family-name:var(--font-display)] text-[3.25rem] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold text-ivory"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
+            >
+              The unbroken
+              <br />
+              line of <span className="text-saffron-light italic">raga</span>.
+            </motion.h1>
 
-        <motion.div
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-        >
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-md bg-saffron px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-saffron-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
-            aria-label="Begin your journey - enroll now"
-          >
-            Begin Your Journey
-          </Link>
-          <Link
-            href="/teachers#videos"
-            className="inline-flex items-center justify-center rounded-md border-2 border-gold px-8 py-3 text-base font-semibold text-gold transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-            aria-label="Watch and listen to performances"
-          >
-            Watch &amp; Listen
-          </Link>
-          <Link
-            href="/calendar"
-            className="inline-flex items-center justify-center rounded-md border-2 border-ivory/30 px-8 py-3 text-base font-semibold text-ivory/90 transition-colors hover:bg-ivory/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
-            aria-label="View upcoming concerts"
-          >
-            Upcoming Concerts
-          </Link>
-        </motion.div>
+            <motion.p
+              className="mt-7 measure text-lg sm:text-xl leading-relaxed text-ivory/80"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.32, ease: "easeOut" }}
+            >
+              {SCHOOL.name} teaches sitar and sarod in the guru-shishya
+              parampara — one student, one teacher, listening before playing.
+            </motion.p>
+
+            <motion.div
+              className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.45, ease: "easeOut" }}
+            >
+              <Link
+                href="/contact"
+                className="press inline-flex items-center justify-center rounded-sm bg-clay px-8 py-3.5 text-[15px] font-semibold text-ivory hover:bg-clay-dark"
+                aria-label="Begin your journey - enquire about lessons"
+              >
+                Begin your journey
+              </Link>
+              <Link
+                href="/teachers#videos"
+                className="press inline-flex items-center justify-center rounded-sm border border-gold/60 px-8 py-3.5 text-[15px] font-semibold text-gold hover:bg-gold/10 hover:border-gold"
+                aria-label="Watch and listen to performances"
+              >
+                Watch &amp; listen
+              </Link>
+              {/* Third action demoted to a text link — three equal buttons made
+                  the hero read as a button rack with no clear primary. */}
+              <Link
+                href="/calendar"
+                className="press inline-flex items-center gap-1.5 px-2 py-3.5 text-[15px] font-medium text-ivory/70 hover:text-ivory underline underline-offset-4 decoration-ivory/25 hover:decoration-ivory/60"
+                aria-label="View upcoming concerts"
+              >
+                Upcoming concerts
+                <span aria-hidden="true">→</span>
+              </Link>
+            </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

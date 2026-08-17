@@ -8,6 +8,7 @@ import {
   SectionHeader,
 } from "@/components/shared/section-container";
 import { FadeIn } from "@/components/shared/motion-wrapper";
+import { PageBanner } from "@/components/shared/page-banner";
 
 export const metadata: Metadata = {
   title: "Instruments",
@@ -30,20 +31,12 @@ function AwaitingCopy({ label }: { label: string }) {
 export default function InstrumentsPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-maroon-dark via-maroon to-teal-dark py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 alpona-overlay opacity-10" />
-        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 text-center">
-          <FadeIn>
-            <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3">
-              Instruments
-            </h1>
-            <p className="text-gold text-lg md:text-xl tracking-wide max-w-2xl mx-auto">
-              Two instruments, one profound tradition.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <PageBanner
+        image="instruments"
+        eyebrow="Sitar &amp; sarod"
+        title="Instruments"
+        subtitle="Two instruments, one profound tradition."
+      />
 
       {INSTRUMENTS.map((instrument, i) => (
         <SectionContainer

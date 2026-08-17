@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "aspect_ratio": "21:9",
+    "size": "2K"
+  },
+  "images": [
+    {
+      "output": "teachers.png",
+      "prompt": "Flat editorial vector illustration, wide banner. Two seated Indian classical musicians in profile facing each other — one with a sitar, one with a sarod — rendered as elegant hand-drawn line art in fine cream and gold strokes. Behind them, a large concentric mandala arc of dots and vines in the alpona ritual style. Deep maroon-brown ground (#3D1111) washing to warm terracotta (#C56A3C) at the edges. Screen-printed poster feel, limited palette of maroon, terracotta, gold (#C9A84C) and cream (#FDF6E3). Subtle paper grain. Composition is symmetrical and calm with generous empty space across the centre for overlaid headline text. Absolutely no text, letters, numbers, watermarks or signatures in the image."
+    },
+    {
+      "output": "students.png",
+      "prompt": "Flat editorial vector illustration, wide banner. A loose semicircle of six seated students holding sitars and sarods, drawn as simplified figures in fine cream line art with flat terracotta and gold fills. Warm deep teal-to-maroon gradient ground. Small alpona dot-and-vine motifs scattered in the corners. Screen-printed poster feel, limited palette of teal (#1A4A4A), maroon (#5C1A1A), terracotta (#C56A3C), gold (#C9A84C), cream (#FDF6E3). Subtle paper grain. Generous empty space across the upper centre for overlaid headline text. Absolutely no text, letters, numbers, watermarks or signatures in the image."
+    },
+    {
+      "output": "lessons.png",
+      "prompt": "Flat editorial vector illustration, wide banner. An abstract rhythmic diagram: concentric circles representing taal cycles, intersected by a horizontal row of fine vertical stroke marks like handwritten swara notation, plus a single stylised sitar neck crossing diagonally. Drawn in fine cream and gold line art on a deep maroon-brown ground washing to terracotta. Geometric, calm, instructional feel, like a beautiful old teaching chart. Limited palette of maroon, terracotta, gold and cream. Subtle paper grain. Generous empty space across the centre for overlaid headline text. Absolutely no text, letters, numbers, watermarks or signatures in the image."
+    },
+    {
+      "output": "instruments.png",
+      "prompt": "Flat editorial vector illustration, wide banner. Technical-drawing style side elevations of a sitar and a sarod laid out side by side like an museum plate, rendered in precise fine gold and cream outlines with flat terracotta accent fills on the gourds. Faint measurement guide lines and small dot markers in the alpona style. Deep maroon-brown ground. Elegant, archival, catalogue-plate feel. Limited palette of maroon, terracotta, gold and cream. Subtle paper grain. Generous empty space above the instruments for overlaid headline text. Absolutely no text, letters, numbers, watermarks or signatures in the image."
+    },
+    {
+      "output": "calendar.png",
+      "prompt": "Flat editorial vector illustration, wide banner. A row of ornate hanging brass lamps glowing above an empty low performance stage with a patterned rug, drawn as simplified flat shapes with fine cream line detail. Warm terracotta and gold light pooling on the stage, deep maroon-brown darkness above. Screen-printed poster feel, limited palette of maroon, terracotta, gold and cream. Subtle paper grain. Generous empty space across the upper centre for overlaid headline text. Absolutely no text, letters, numbers, watermarks or signatures in the image."
+    },
+    {
+      "output": "contact.png",
+      "prompt": "Flat editorial vector illustration, wide banner. A single tanpura standing upright at the left, drawn in fine cream and gold line art, with soft concentric sound-wave arcs radiating rightward across the frame in flat terracotta and gold. Deep maroon-brown ground washing to warm terracotta. Calm, inviting, screen-printed poster feel. Limited palette of maroon, terracotta, gold and cream. Subtle paper grain. Generous empty space in the right two-thirds for overlaid headline text. Absolutely no text, letters, numbers, watermarks or signatures in the image."
+    }
+  ]
+}

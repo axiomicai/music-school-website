@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,39 +18,61 @@ const NAV_LINKS = [
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  // The old nav gave no indication of where you were. Match the section, not
+  // just the exact path, so /lessons#fees still lights up "Lessons".
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 bg-ivory/95 backdrop-blur-sm border-b border-gold/20">
-      <nav className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-        <div className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-ink/10">
+      <nav className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10" aria-label="Main navigation">
+        <div className="flex h-[68px] items-center justify-between gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Path of Raga Home">
-            <Image src="/images/logo.png" alt="Path of Raga" width={40} height={40} className="h-10 w-10 group-hover:scale-105 transition-transform" />
-            <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-maroon tracking-wide">
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0" aria-label="Path of Raga Home">
+            <Image src="/images/logo.png" alt="" width={40} height={40} className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" />
+            <span className="font-[family-name:var(--font-display)] text-[1.4rem] font-bold text-ink tracking-tight">
               Path of Raga
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-0.5">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-2.5 py-2 text-[13px] font-medium text-maroon-dark hover:text-saffron transition-colors rounded-md hover:bg-saffron/5 whitespace-nowrap"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative px-3 py-2 text-[14px] transition-colors whitespace-nowrap",
+                    active
+                      ? "text-clay font-semibold"
+                      : "text-ink-soft font-medium hover:text-ink"
+                  )}
+                >
+                  {link.label}
+                  {/* Underline marks the current section. */}
+                  <span
+                    className={cn(
+                      "absolute left-3 right-3 -bottom-0.5 h-px bg-clay transition-transform duration-300 origin-left",
+                      active ? "scale-x-100" : "scale-x-0"
+                    )}
+                  />
+                </Link>
+              );
+            })}
           </div>
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
-              className="bg-saffron hover:bg-saffron-dark text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors"
+              className="press bg-clay hover:bg-clay-dark text-ivory px-5 py-2.5 rounded-sm text-[14px] font-semibold"
             >
-              Begin Your Journey
+              Begin your journey
             </Link>
           </div>
 

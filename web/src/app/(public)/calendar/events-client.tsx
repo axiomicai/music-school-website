@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Calendar, MapPin, Clock } from "lucide-react";
 import { SectionContainer, SectionHeader } from "@/components/shared/section-container";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/shared/motion-wrapper";
+import { PageBanner } from "@/components/shared/page-banner";
 import type { EventView } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -52,19 +53,12 @@ export function EventsClient({
       {/* Page header — always rendered, so the page keeps its h1 even when
           there is nothing upcoming. */}
       {!nextEvent && (
-        <section className="relative bg-gradient-to-br from-maroon-dark to-teal-dark py-16 md:py-24 overflow-hidden">
-          <div className="absolute inset-0 alpona-overlay opacity-15" />
-          <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 text-center">
-            <FadeIn>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-ivory mb-3">
-                Calendar
-              </h1>
-              <p className="text-gold text-lg tracking-wide">
-                Recitals, concerts, and community gatherings.
-              </p>
-            </FadeIn>
-          </div>
-        </section>
+        <PageBanner
+          image="calendar"
+          eyebrow="What's on"
+          title="Calendar"
+          subtitle="Recitals, concerts, and community gatherings."
+        />
       )}
 
       {/* Hero — Next Event */}

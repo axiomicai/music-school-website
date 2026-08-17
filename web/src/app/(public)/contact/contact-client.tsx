@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { MapPin, Phone, Mail, Video, Camera, Globe, Check, Clock } from "lucide-react";
-import { SectionContainer, SectionHeader } from "@/components/shared/section-container";
+import { SectionContainer } from "@/components/shared/section-container";
+import { PageBanner } from "@/components/shared/page-banner";
 import { FadeIn } from "@/components/shared/motion-wrapper";
 import { SCHOOL } from "@/lib/data/demo";
 import { cn } from "@/lib/utils";
@@ -51,11 +52,16 @@ export function ContactClient() {
   }
 
   return (
-    <SectionContainer bg="parchment">
-      <SectionHeader
-        title="Contact Us"
-        subtitle="We would love to hear from you. Reach out with any questions about lessons, enrollment, or events."
+    <>
+      {/* This page previously had no h1 at all — only a section h2. */}
+      <PageBanner
+        image="contact"
+        eyebrow="Get in touch"
+        title="Contact us"
+        subtitle="We would love to hear from you. Reach out with any questions about lessons, enrolment, or events."
+        align="left"
       />
+      <SectionContainer bg="parchment">
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
         {/* Left: Contact Form */}
@@ -249,6 +255,7 @@ export function ContactClient() {
           </div>
         </FadeIn>
       </div>
-    </SectionContainer>
+      </SectionContainer>
+    </>
   );
 }

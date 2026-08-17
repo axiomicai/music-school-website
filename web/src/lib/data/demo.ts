@@ -486,26 +486,31 @@ export const COMMUNITY_STATS = {
 // image surfaces: Student -> /students montage, Event -> hero carousel.
 export const GALLERY_IMAGES = [
   { id: "g1", caption: "Sitar resting against jali lattice wall", category: "Instruments" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/hero-bg.svg" },
-  { id: "g2", caption: "Morning raga session", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/teacher-bg.svg" },
-  { id: "g3", caption: "Annual concert at Fremont community hall", category: "Performance" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/gallery-performance.svg" },
+  { id: "g2", caption: "Morning raga session", category: "Teaching" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/teacher-bg.svg" },
+  // g3/g6 are abstract background art, NOT event photography. They were tagged
+  // Event and so won the hero carousel ahead of the real performance images —
+  // the reason the homepage looked like a dark gradient. Now unplaced.
+  { id: "g3", caption: "Annual concert at Fremont community hall", category: "Performance" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/gallery-performance.svg" },
   { id: "g4", caption: "Sarod close-up with morning light", category: "Instruments" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/gallery-sarod.svg" },
-  { id: "g5", caption: "Hand-written swar notation", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/approach-bg.svg" },
-  { id: "g6", caption: "Tanpura in California light", category: "Events" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/cta-bg.svg" },
-  { id: "g7", caption: "Student recital, spring showcase", category: "Performance" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/carousel/student-recital.svg" },
-  { id: "g8", caption: "Ensemble on stage under the lamps", category: "Performance" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/carousel/stage-ensemble.svg" },
-  { id: "g9", caption: "Evening concert, full hall", category: "Events" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/carousel/concert-hall.svg" },
-  { id: "g10", caption: "Practice circle before the performance", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/carousel/practice-circle.svg" },
+  { id: "g5", caption: "Hand-written swar notation", category: "Teaching" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/approach-bg.svg" },
+  { id: "g6", caption: "Tanpura in California light", category: "Events" as const, photoCategory: "General" as const, isAiGenerated: true, src: "/images/cta-bg.svg" },
+  { id: "g7", caption: "Student recital, spring showcase", category: "Performance" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/carousel/student-recital.webp" },
+  { id: "g8", caption: "Ensemble on stage under the lamps", category: "Performance" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/carousel/stage-ensemble.webp" },
+  { id: "g9", caption: "Evening concert, full hall", category: "Events" as const, photoCategory: "Event" as const, isAiGenerated: true, src: "/images/carousel/concert-hall.webp" },
+  { id: "g10", caption: "Practice circle with the teacher", category: "Teaching" as const, photoCategory: "Student" as const, isAiGenerated: true, src: "/images/carousel/practice-circle.webp" },
 ];
 
 /**
  * Fallback slides for the homepage hero carousel, used until an admin uploads
- * photos tagged `Event`. Illustrations, not photographs — see /images/carousel.
+ * photos tagged `Event`. Generated with Nano Banana Pro; the prompts that
+ * produced them live alongside in /images/carousel/carousel-prompts.json so
+ * they can be regenerated or restyled.
  */
 export const CAROUSEL_SLIDES = [
-  { id: "c1", src: "/images/carousel/stage-ensemble.svg", alt: "Musicians performing together on a lamp-lit stage" },
-  { id: "c2", src: "/images/carousel/student-recital.svg", alt: "A student performing at a recital" },
-  { id: "c3", src: "/images/carousel/concert-hall.svg", alt: "An evening concert before a full hall" },
-  { id: "c4", src: "/images/carousel/practice-circle.svg", alt: "Students practising together in a circle" },
+  { id: "c1", src: "/images/carousel/stage-ensemble.webp", alt: "Musicians performing together on a lamp-lit stage" },
+  { id: "c2", src: "/images/carousel/practice-circle.webp", alt: "Students practising with their teacher" },
+  { id: "c3", src: "/images/carousel/student-recital.webp", alt: "A student performing at a recital" },
+  { id: "c4", src: "/images/carousel/concert-hall.webp", alt: "An evening concert before a full hall" },
 ];
 
 /**
@@ -523,7 +528,7 @@ export const INSTRUMENTS = [
     slug: "sitar",
     name: "Sitar",
     tagline: "The long-necked lute of Hindustani classical music",
-    image: "/images/hero-bg.svg",
+    image: "/images/instruments/sitar-plate.webp",
     description: "",
     history: "",
   },
@@ -531,7 +536,7 @@ export const INSTRUMENTS = [
     slug: "sarod",
     name: "Sarod",
     tagline: "Fretless, resonant, and deeply vocal in character",
-    image: "/images/gallery-sarod.svg",
+    image: "/images/instruments/sarod-plate.webp",
     description: "",
     history: "",
   },

@@ -11,6 +11,7 @@ import {
   StaggerItem,
 } from "@/components/shared/motion-wrapper";
 import { VideoGrid } from "@/components/shared/video-grid";
+import { PageBanner } from "@/components/shared/page-banner";
 import { getVideos } from "@/lib/queries/videos";
 
 export const metadata: Metadata = {
@@ -128,25 +129,12 @@ export default async function TeachersPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-maroon-dark to-teal-dark py-20 md:py-28 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: "url('/images/teacher-bg.svg')" }}
-        />
-        <div className="absolute inset-0 alpona-overlay opacity-10" />
-        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 text-center">
-          <FadeIn>
-            <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3">
-              Our Teachers
-            </h1>
-            <p className="text-gold text-lg md:text-xl tracking-wide max-w-2xl mx-auto">
-              Instruction rooted in the guru-shishya parampara, carried forward
-              by the Maihar lineage.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <PageBanner
+        image="teachers"
+        eyebrow="Guru-shishya parampara"
+        title="Our teachers"
+        subtitle="Instruction rooted in the guru-shishya parampara, carried forward by the Maihar lineage."
+      />
 
       {/* Profiles */}
       <SectionContainer bg="parchment">

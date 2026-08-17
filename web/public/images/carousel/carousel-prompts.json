@@ -1,0 +1,24 @@
+{
+  "defaults": {
+    "aspect_ratio": "16:9",
+    "size": "2K"
+  },
+  "images": [
+    {
+      "output": "stage-ensemble.png",
+      "prompt": "Photorealistic wide cinematic shot of an Indian classical music ensemble performing on a small stage: an adult sitar player seated cross-legged on a patterned rug at centre-left, a sarod player to their right, and a tabla player behind them. Warm stage lighting in deep saffron and amber (#D4600A, #E8853A) against a rich maroon backdrop (#5C1A1A), with soft gold highlights (#C9A84C) rimming the instruments. Hanging brass lamps glow softly overhead. Shot on a 35mm lens, shallow depth of field, warm film grain, reverent and intimate mood. Leave generous uncluttered negative space across the upper third of the frame for overlaid headline text. No text, no watermarks, no logos."
+    },
+    {
+      "output": "student-recital.png",
+      "prompt": "Photorealistic cinematic shot of a single adult student performing sitar at a recital, seated cross-legged on a low dais under a warm focused spotlight. Silhouetted audience heads in soft foreground bokeh along the bottom edge. Deep maroon and teal shadows (#5C1A1A, #1A4A4A) with warm saffron key light (#D4600A) and gold rim light (#C9A84C) on the performer. Shot on a 50mm lens, shallow depth of field, warm film grain, atmosphere of quiet concentration. Leave generous uncluttered negative space across the upper third for overlaid headline text. No text, no watermarks, no logos."
+    },
+    {
+      "output": "concert-hall.png",
+      "prompt": "Photorealistic wide cinematic view of an evening Indian classical concert seen from the back of a warmly lit hall: a distant glowing stage with two seated musicians, rows of audience silhouettes receding toward it. Deep teal and maroon darkness (#1A4A4A, #5C1A1A) with a warm saffron and gold pool of light on the stage (#D4600A, #C9A84C). Shot on a 24mm lens, long exposure warmth, subtle haze in the light beams, film grain, sense of occasion and scale. Leave generous uncluttered negative space across the upper third for overlaid headline text. No text, no watermarks, no logos."
+    },
+    {
+      "output": "practice-circle.png",
+      "prompt": "Photorealistic intimate shot of a small group of adult students practising Indian classical music together, seated in a loose circle on patterned rugs in a warm rehearsal room, sitars and a sarod resting across their laps, one teacher gesturing as they listen. Warm afternoon light through a tall window, ochre plaster walls, saffron and gold tones (#D4600A, #C9A84C) with deep maroon shadows (#5C1A1A). Shot on a 35mm lens, natural light, shallow depth of field, warm film grain, mood of focused collaborative learning. Leave generous uncluttered negative space across the upper third for overlaid headline text. No text, no watermarks, no logos."
+    }
+  ]
+}
