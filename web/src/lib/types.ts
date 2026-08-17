@@ -4,6 +4,13 @@
 export type VideoCategory = "Teacher" | "Student";
 export type VideoProvider = "youtube" | "vimeo";
 
+/**
+ * Where a photo surfaces on the public site. `Student` feeds the student
+ * montage on /students, `Event` feeds the homepage hero carousel and
+ * /calendar, `General` is unplaced and appears in neither.
+ */
+export type PhotoCategory = "Student" | "Event" | "General";
+
 export interface PhotoView {
   id: string;
   /** Public URL to render with next/image (Supabase Storage public URL or demo asset). */
@@ -12,6 +19,7 @@ export interface PhotoView {
   storagePath: string;
   altText: string;
   caption: string | null;
+  category: PhotoCategory;
   sortOrder: number;
   createdAt: string;
 }
@@ -45,4 +53,15 @@ export interface FeesView {
   halfHourlyRate: number;
   policyText: string;
   updatedAt: string | null;
+}
+
+export interface InstrumentView {
+  slug: string;
+  name: string;
+  tagline: string;
+  /** Long-form copy; blank lines separate paragraphs. */
+  description: string;
+  history: string;
+  image: string;
+  sortOrder: number;
 }

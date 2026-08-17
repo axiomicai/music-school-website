@@ -5,19 +5,21 @@ import { SCHOOL } from "@/lib/data/demo";
 
 const FOOTER_LINKS = {
   explore: [
-    { href: "/vision", label: "Our Vision" },
-    { href: "/teacher", label: "Teacher Profile" },
-    { href: "/approach", label: "Our Approach" },
-    { href: "/testimonials", label: "Testimonials" },
+    { href: "/#mission", label: "Our Mission" },
+    { href: "/teachers", label: "Our Teachers" },
+    { href: "/teachers#lineage", label: "Lineage Gurus" },
+    { href: "/instruments", label: "Instruments" },
   ],
   learn: [
-    { href: "/schedule", label: "Class Schedule" },
-    { href: "/fees", label: "Fees & Policies" },
-    { href: "/videos", label: "Video Gallery" },
-    { href: "/gallery", label: "Photo Gallery" },
+    { href: "/lessons#schedule", label: "Class Schedule" },
+    { href: "/lessons#syllabus", label: "Syllabus" },
+    { href: "/lessons#glossary", label: "Glossary" },
+    { href: "/lessons#fees", label: "Fees & Policies" },
   ],
   connect: [
-    { href: "/events", label: "Events" },
+    { href: "/students#pictures", label: "Student Gallery" },
+    { href: "/students#videos", label: "Student Videos" },
+    { href: "/calendar", label: "Calendar" },
     { href: "/contact", label: "Contact Us" },
   ],
 };

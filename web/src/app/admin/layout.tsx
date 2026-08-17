@@ -3,7 +3,9 @@ import { AdminSidebar } from "@/components/layout/admin-sidebar";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 export const metadata: Metadata = {
-  title: "Admin | Path of Raga",
+  // The root layout already applies a "%s | Path of Raga" template, so this
+  // must be the bare word — "Admin | Path of Raga" rendered the suffix twice.
+  title: "Admin",
   description: "Path of Raga administration panel",
 };
 

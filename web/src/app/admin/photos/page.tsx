@@ -3,19 +3,27 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { UploadCloud, Trash2, Loader2, ImageIcon } from "lucide-react";
-import { usePhotos, useUploadPhoto, useDeletePhoto } from "@/lib/hooks/use-photos";
+import {
+  usePhotos,
+  useUploadPhoto,
+  useDeletePhoto,
+  useUpdatePhotoCategory,
+} from "@/lib/hooks/use-photos";
 import { AdminHeader } from "@/components/admin/admin-header";
+import type { PhotoCategory } from "@/lib/types";
 
 export default function AdminPhotosPage() {
   const { data: photos, isLoading } = usePhotos();
   const upload = useUploadPhoto();
   const del = useDeletePhoto();
+  const recat = useUpdatePhotoCategory();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [altText, setAltText] = useState("");
   const [caption, setCaption] = useState("");
+  const [category, setCategory] = useState<PhotoCategory>("Student");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,7 +53,12 @@ export default function AdminPhotosPage() {
       return;
     }
     try {
-      await upload.mutateAsync({ file, altText: altText.trim(), caption: caption.trim() });
+      await upload.mutateAsync({
+        file,
+        altText: altText.trim(),
+        caption: caption.trim(),
+        category,
+      });
       reset();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
@@ -128,6 +141,24 @@ export default function AdminPhotosPage() {
                 className="w-full rounded-lg border border-maroon-dark/20 px-3 py-2 text-sm focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron"
               />
             </div>
+            <div>
+              <label
+                htmlFor="photo-category"
+                className="mb-1 block text-xs font-medium text-maroon-dark/70"
+              >
+                Where should this photo appear?
+              </label>
+              <select
+                id="photo-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as PhotoCategory)}
+                className="w-full rounded-lg border border-maroon-dark/20 bg-white px-3 py-2 text-sm focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron"
+              >
+                <option value="Student">Student gallery</option>
+                <option value="Event">Homepage carousel &amp; events</option>
+                <option value="General">Don&rsquo;t show yet</option>
+              </select>
+            </div>
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -185,10 +216,35 @@ export default function AdminPhotosPage() {
                   />
                 </div>
                 {p.caption && (
-                  <p className="truncate px-2.5 py-2 text-xs text-maroon-dark/70">
+                  <p className="truncate px-2.5 pt-2 text-xs text-maroon-dark/70">
                     {p.caption}
                   </p>
                 )}
+
+                {/* Where this photo appears — changeable after upload, so a
+                    picture can be moved into or out of the homepage carousel
+                    without deleting and re-uploading it. */}
+                <div className="px-2.5 pb-2.5 pt-2">
+                  <label className="sr-only" htmlFor={`cat-${p.id}`}>
+                    Where {p.altText} appears
+                  </label>
+                  <select
+                    id={`cat-${p.id}`}
+                    value={p.category}
+                    disabled={recat.isPending}
+                    onChange={(e) =>
+                      recat.mutate({
+                        id: p.id,
+                        category: e.target.value as PhotoCategory,
+                      })
+                    }
+                    className="w-full rounded-md border border-maroon-dark/20 bg-white px-2 py-1.5 text-xs text-maroon-dark focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron disabled:opacity-60"
+                  >
+                    <option value="Student">Student gallery</option>
+                    <option value="Event">Homepage carousel</option>
+                    <option value="General">Not shown</option>
+                  </select>
+                </div>
                 <button
                   type="button"
                   onClick={() => del.mutate(p.id)}
