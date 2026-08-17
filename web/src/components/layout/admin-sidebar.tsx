@@ -12,6 +12,7 @@ import {
   Video,
   Wallet,
   CalendarDays,
+  Music2,
   Menu,
   X,
 } from "lucide-react";
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Photos", href: "/admin/photos", icon: ImageIcon },
   { label: "Videos", href: "/admin/videos", icon: Video },
+  { label: "Instruments", href: "/admin/instruments", icon: Music2 },
   { label: "Fees & Policies", href: "/admin/fees", icon: Wallet },
   { label: "Events", href: "/admin/events", icon: CalendarDays },
 ];

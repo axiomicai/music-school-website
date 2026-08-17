@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollText } from "lucide-react";
-import { INSTRUMENTS } from "@/lib/data/demo";
+import { getInstruments } from "@/lib/queries/instruments";
 import {
   SectionContainer,
   SectionHeader,
@@ -16,6 +16,21 @@ export const metadata: Metadata = {
     "The Sitar and the Sarod — the two instruments taught at Path of Raga.",
 };
 
+/**
+ * Renders admin-authored long-form text. Blank lines separate paragraphs —
+ * the same convention the admin editor tells the school to use.
+ */
+function Prose({ text }: { text: string }) {
+  const paragraphs = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  return (
+    <div className="measure-wide space-y-5 text-[17px] leading-[1.75] text-ink-soft">
+      {paragraphs.map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
+    </div>
+  );
+}
+
 /** Placeholder shown until the school supplies its own copy. */
 function AwaitingCopy({ label }: { label: string }) {
   return (
@@ -28,7 +43,11 @@ function AwaitingCopy({ label }: { label: string }) {
   );
 }
 
-export default function InstrumentsPage() {
+export const revalidate = 60;
+
+export default async function InstrumentsPage() {
+  const INSTRUMENTS = await getInstruments();
+
   return (
     <>
       <PageBanner
@@ -46,9 +65,11 @@ export default function InstrumentsPage() {
           withDivider={i > 0}
         >
           <FadeIn>
-            <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-2">
+            {/* 4/7 split rather than 50/50 — the write-ups are long-form now,
+                and half a page is too narrow a measure to read comfortably. */}
+            <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
               {/* Image */}
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold/25 bg-maroon-dark/5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold/25 bg-maroon-dark/5 lg:sticky lg:top-28">
                 <Image
                   src={instrument.image}
                   alt={`The ${instrument.name}`}
@@ -61,35 +82,32 @@ export default function InstrumentsPage() {
 
               {/* Copy */}
               <div>
-                <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl font-bold text-maroon">
+                <p className="eyebrow mb-3">{`0${i + 1}`}</p>
+                <h2 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-ink">
                   {instrument.name}
                 </h2>
-                <p className="mt-2 text-gold-dark font-medium">
+                <p className="mt-2 text-lg text-clay font-medium">
                   {instrument.tagline}
                 </p>
-                <div className="mt-6 h-px w-16 bg-gold" />
+                <span className="rule-clay mt-6" />
 
-                <h3 className="mt-6 font-[family-name:var(--font-display)] text-xl font-semibold text-maroon">
+                <h3 className="mt-8 font-[family-name:var(--font-display)] text-2xl font-bold text-ink">
                   Description
                 </h3>
-                <div className="mt-3">
+                <div className="mt-4">
                   {instrument.description ? (
-                    <p className="text-base leading-relaxed text-maroon-dark/80">
-                      {instrument.description}
-                    </p>
+                    <Prose text={instrument.description} />
                   ) : (
                     <AwaitingCopy label="Description" />
                   )}
                 </div>
 
-                <h3 className="mt-8 font-[family-name:var(--font-display)] text-xl font-semibold text-maroon">
+                <h3 className="mt-10 font-[family-name:var(--font-display)] text-2xl font-bold text-ink">
                   History
                 </h3>
-                <div className="mt-3">
+                <div className="mt-4">
                   {instrument.history ? (
-                    <p className="text-base leading-relaxed text-maroon-dark/80">
-                      {instrument.history}
-                    </p>
+                    <Prose text={instrument.history} />
                   ) : (
                     <AwaitingCopy label="History" />
                   )}

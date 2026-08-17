@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { UploadCloud, Trash2, Loader2, ImageIcon } from "lucide-react";
-import { usePhotos, useUploadPhoto, useDeletePhoto } from "@/lib/hooks/use-photos";
+import {
+  usePhotos,
+  useUploadPhoto,
+  useDeletePhoto,
+  useUpdatePhotoCategory,
+} from "@/lib/hooks/use-photos";
 import { AdminHeader } from "@/components/admin/admin-header";
 import type { PhotoCategory } from "@/lib/types";
 
@@ -11,6 +16,7 @@ export default function AdminPhotosPage() {
   const { data: photos, isLoading } = usePhotos();
   const upload = useUploadPhoto();
   const del = useDeletePhoto();
+  const recat = useUpdatePhotoCategory();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [file, setFile] = useState<File | null>(null);
@@ -210,10 +216,35 @@ export default function AdminPhotosPage() {
                   />
                 </div>
                 {p.caption && (
-                  <p className="truncate px-2.5 py-2 text-xs text-maroon-dark/70">
+                  <p className="truncate px-2.5 pt-2 text-xs text-maroon-dark/70">
                     {p.caption}
                   </p>
                 )}
+
+                {/* Where this photo appears — changeable after upload, so a
+                    picture can be moved into or out of the homepage carousel
+                    without deleting and re-uploading it. */}
+                <div className="px-2.5 pb-2.5 pt-2">
+                  <label className="sr-only" htmlFor={`cat-${p.id}`}>
+                    Where {p.altText} appears
+                  </label>
+                  <select
+                    id={`cat-${p.id}`}
+                    value={p.category}
+                    disabled={recat.isPending}
+                    onChange={(e) =>
+                      recat.mutate({
+                        id: p.id,
+                        category: e.target.value as PhotoCategory,
+                      })
+                    }
+                    className="w-full rounded-md border border-maroon-dark/20 bg-white px-2 py-1.5 text-xs text-maroon-dark focus:border-saffron focus:outline-none focus:ring-1 focus:ring-saffron disabled:opacity-60"
+                  >
+                    <option value="Student">Student gallery</option>
+                    <option value="Event">Homepage carousel</option>
+                    <option value="General">Not shown</option>
+                  </select>
+                </div>
                 <button
                   type="button"
                   onClick={() => del.mutate(p.id)}

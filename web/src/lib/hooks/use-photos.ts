@@ -56,6 +56,26 @@ export function useUploadPhoto() {
   });
 }
 
+/**
+ * Move an existing photo between the student gallery, the hero carousel, or
+ * neither. Category was previously fixed at upload time.
+ */
+export function useUpdatePhotoCategory() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, category }: { id: string; category: PhotoCategory }) => {
+      const res = await fetch(`/api/photos/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category }),
+      });
+      if (!res.ok) throw new Error("Failed to update photo");
+      return res.json();
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["photos"] }),
+  });
+}
+
 export function useDeletePhoto() {
   const qc = useQueryClient();
   return useMutation({

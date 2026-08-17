@@ -11,6 +11,20 @@ export const photoCreateSchema = z.object({
 });
 export type PhotoCreateInput = z.infer<typeof photoCreateSchema>;
 
+/** Re-categorising an existing photo, e.g. moving it into the hero carousel. */
+export const photoUpdateSchema = z.object({
+  category: z.enum(["Student", "Event", "General"]),
+});
+export type PhotoUpdateInput = z.infer<typeof photoUpdateSchema>;
+
+/** Admin edits an instrument write-up; slug, name and image are not editable. */
+export const instrumentUpdateSchema = z.object({
+  tagline: z.string().max(300),
+  description: z.string().max(20000),
+  history: z.string().max(20000),
+});
+export type InstrumentUpdateInput = z.infer<typeof instrumentUpdateSchema>;
+
 export const videoCreateSchema = z.object({
   title: z.string().min(1, "Title is required").max(200),
   url: z.string().url("Must be a valid URL"),

@@ -54,3 +54,14 @@ export interface FeesView {
   policyText: string;
   updatedAt: string | null;
 }
+
+export interface InstrumentView {
+  slug: string;
+  name: string;
+  tagline: string;
+  /** Long-form copy; blank lines separate paragraphs. */
+  description: string;
+  history: string;
+  image: string;
+  sortOrder: number;
+}
